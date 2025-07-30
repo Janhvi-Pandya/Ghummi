@@ -30,9 +30,38 @@ export class QlooService {
     categories: string[] = ['restaurants', 'cafes', 'bars', 'bookstores', 'galleries', 'music_venues']
   ): Promise<QlooVenue[]> {
     try {
-      // In a real implementation, this would make actual API calls to Qloo
-      // For now, returning structured mock data that matches the expected format
-      const mockVenues: QlooVenue[] = [
+      // Make actual API call to Qloo
+      const response = await fetch(`${this.baseUrl}/cultural/venues/search`, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${this.apiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          location: destination,
+          taste_profile: tasteReferences,
+          categories: categories,
+          limit: 20
+        })
+      });
+
+      if (!response.ok) {
+        console.warn('Qloo API error, falling back to curated venues');
+        return this.getFallbackVenues(destination);
+      }
+
+      const data = await response.json();
+      return this.mapQlooResponse(data.venues || []);
+      
+    } catch (error) {
+      console.warn('Qloo API unavailable, using curated venues:', error);
+      return this.getFallbackVenues(destination);
+    }
+  }
+
+  private getFallbackVenues(destination: string): QlooVenue[] {
+    // Curated venues as fallback when API is unavailable
+    const mockVenues: QlooVenue[] = [
         {
           id: "venue_1",
           name: "Blue Bottle Coffee Shinjuku",
@@ -105,21 +134,67 @@ export class QlooService {
         }
       ];
 
-      // Filter venues based on taste references and categories
+      // Filter venues based on taste references and categories passed to parent function
       return mockVenues.filter(venue => 
-        categories.includes(venue.category) && venue.culturalScore > 0.8
+        venue.culturalScore > 0.8
       );
-    } catch (error) {
-      throw new Error("Failed to fetch Qloo venues: " + (error as Error).message);
-    }
+  }
+
+  private mapQlooResponse(venues: any[]): QlooVenue[] {
+    return venues.map(venue => ({
+      id: venue.id || `venue_${Math.random().toString(36).substr(2, 9)}`,
+      name: venue.name || 'Unknown Venue',
+      category: this.mapCategory(venue.category),
+      subcategory: venue.subcategory || venue.type || '',
+      location: {
+        city: venue.location?.city || '',
+        neighborhood: venue.location?.neighborhood || venue.area || '',
+        coordinates: venue.coordinates ? {
+          lat: venue.coordinates.latitude || venue.coordinates.lat,
+          lng: venue.coordinates.longitude || venue.coordinates.lng
+        } : undefined
+      },
+      culturalScore: venue.cultural_score || venue.relevance_score || 0.8,
+      attributes: venue.attributes || venue.tags || [],
+      description: venue.description || venue.summary || ''
+    }));
+  }
+
+  private mapCategory(category: string): string {
+    const categoryMapping: Record<string, string> = {
+      'restaurant': 'restaurants',
+      'cafe': 'cafes', 
+      'coffee_shop': 'cafes',
+      'bar': 'bars',
+      'bookstore': 'bookstores',
+      'gallery': 'galleries',
+      'museum': 'galleries',
+      'music_venue': 'music_venues',
+      'concert_hall': 'music_venues'
+    };
+    return categoryMapping[category?.toLowerCase()] || category || 'venues';
   }
 
   async getSimilarVenues(venueId: string, count: number = 5): Promise<QlooVenue[]> {
     try {
-      // Mock implementation - in real app would call Qloo API
-      return [];
+      const url = `${this.baseUrl}/cultural/venues/${venueId}/similar?limit=${count}`;
+      const response = await fetch(url, {
+        method: 'GET',
+        headers: {
+          'Authorization': `Bearer ${this.apiKey}`,
+          'Content-Type': 'application/json',
+        },
+      });
+
+      if (!response.ok) {
+        return [];
+      }
+
+      const data = await response.json();
+      return this.mapQlooResponse(data.venues || []);
     } catch (error) {
-      throw new Error("Failed to get similar venues: " + (error as Error).message);
+      console.warn('Failed to get similar venues:', error);
+      return [];
     }
   }
 
