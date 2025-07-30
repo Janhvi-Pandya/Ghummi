@@ -4,8 +4,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
-import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { SendHorizontal, Bot, User } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
@@ -14,6 +15,7 @@ import { useToast } from "@/hooks/use-toast";
 const tasteProfileSchema = z.object({
   userInput: z.string().min(10, "Please provide more details about your preferences"),
   destination: z.string().min(2, "Please specify your destination"),
+  days: z.number().min(1, "Must be at least 1 day").max(7, "Maximum 7 days"),
 });
 
 type TasteProfileForm = z.infer<typeof tasteProfileSchema>;
@@ -32,6 +34,7 @@ export default function TasteProfileForm({ onSubmit, onItineraryGenerated }: Tas
     defaultValues: {
       userInput: "",
       destination: "",
+      days: 3,
     },
   });
 
@@ -124,6 +127,36 @@ export default function TasteProfileForm({ onSubmit, onItineraryGenerated }: Tas
                           </FormItem>
                         )}
                       />
+                      
+                      <div className="flex gap-3">
+                        <FormField
+                          control={form.control}
+                          name="days"
+                          render={({ field }) => (
+                            <FormItem className="w-32">
+                              <FormLabel className="text-sm text-gray-700">Trip length</FormLabel>
+                              <FormControl>
+                                <Input
+                                  type="number"
+                                  min="1"
+                                  max="7"
+                                  {...field}
+                                  onChange={(e) => field.onChange(parseInt(e.target.value))}
+                                  className="p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
+                                  placeholder="3"
+                                />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                        <div className="flex-1">
+                          <label className="text-sm text-gray-700 block mb-2">Days</label>
+                          <div className="text-sm text-gray-500 p-3 bg-gray-50 rounded-xl">
+                            {form.watch("days") || 3} day{(form.watch("days") || 3) !== 1 ? 's' : ''} in {destination || 'your destination'}
+                          </div>
+                        </div>
+                      </div>
                       
                       <FormField
                         control={form.control}

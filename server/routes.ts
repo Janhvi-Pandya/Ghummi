@@ -10,7 +10,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Generate itinerary from user input
   app.post("/api/itinerary/generate", async (req, res) => {
     try {
-      const { userInput, destination } = req.body;
+      const { userInput, destination, days: requestedDays = 3 } = req.body;
       
       if (!userInput || !destination) {
         return res.status(400).json({ message: "User input and destination are required" });
@@ -23,14 +23,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const qllooVenues = await qllooService.searchByTasteProfile(tasteProfile, destination);
       
       // Step 3: Generate itinerary with OpenAI
-      const days = await openaiService.generateItinerary(destination, tasteProfile, qllooVenues);
+      const generatedDays = await openaiService.generateItinerary(destination, tasteProfile, qllooVenues, requestedDays);
       
       // Step 4: Store itinerary
       const itinerary = await storage.createItinerary({
         userInput,
         destination,
         tasteProfile,
-        venues: days,
+        venues: generatedDays,
         chatMessages: []
       });
 

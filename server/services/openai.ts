@@ -47,7 +47,8 @@ export class OpenAIService {
   async generateItinerary(
     destination: string, 
     tasteProfile: TasteProfile, 
-    qllooVenues: any[]
+    qllooVenues: any[],
+    days: number = 3
   ): Promise<ItineraryDay[]> {
     try {
       const response = await openai.chat.completions.create({
@@ -55,7 +56,7 @@ export class OpenAIService {
         messages: [
           {
             role: "system",
-            content: `You are TailorTrip, an AI travel assistant. Create a 3-day personalized itinerary based on the user's taste profile and culturally aligned venues from Qloo.
+            content: `You are TailorTrip, an AI travel assistant. Create a ${days}-day personalized itinerary based on the user's taste profile and culturally aligned venues from Qloo.
 
             Important guidelines:
             - Organize venues by neighborhood to reduce travel fatigue
@@ -102,7 +103,7 @@ Taste Profile: ${JSON.stringify(tasteProfile, null, 2)}
 
 Qloo Venues: ${JSON.stringify(qllooVenues.slice(0, 20), null, 2)}
 
-Create a 3-day itinerary that perfectly matches this taste profile.`
+Create a ${days}-day itinerary that perfectly matches this taste profile.`
           }
         ],
         response_format: { type: "json_object" },

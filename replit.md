@@ -13,6 +13,9 @@ TailorTrip is a taste-based travel itinerary generator that creates personalized
 - ✅ Integrated real Qloo API calls with curated venue fallbacks
 - ✅ Fixed all TypeScript errors and import issues
 - ✅ Both OpenAI and Qloo API keys properly configured
+- ✅ Added clickable venue images and external link buttons
+- ✅ Implemented customizable itinerary days (1-7 days)
+- ✅ Enhanced venue cards with hover effects and Google Maps integration
 
 ## User Preferences
 
@@ -53,6 +56,8 @@ Preferred communication style: Simple, everyday language.
 - **Taste Profile Analysis**: Natural language processing of user preferences
 - **Cultural Venue Matching**: Cross-domain recommendations (restaurants, bookstores, cafes, galleries)
 - **Interactive Chat**: Conversational itinerary modifications
+- **Customizable Duration**: User-selectable trip length (1-7 days)
+- **Clickable Venue Links**: Direct integration with Google Maps for venue information
 - **Multi-day Planning**: Organized by neighborhood to reduce travel fatigue
 - **Responsive Design**: Mobile-first UI with progressive enhancement
 

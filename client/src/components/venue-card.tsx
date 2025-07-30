@@ -89,17 +89,33 @@ export default function VenueCard({ venue }: VenueCardProps) {
 
   const imageUrl = venue.imageUrl || getVenueImage(venue.category, venue.name, venue.neighborhood);
 
+  const handleImageClick = () => {
+    const searchQuery = `${venue.name} ${venue.neighborhood}`;
+    const googleMapsUrl = `https://www.google.com/maps/search/${encodeURIComponent(searchQuery)}`;
+    window.open(googleMapsUrl, '_blank');
+  };
+
   return (
     <Card className="overflow-hidden hover:shadow-lg transition-shadow border border-gray-200">
-      <img 
-        src={imageUrl}
-        alt={`${venue.name} interior`}
-        className="w-full h-48 object-cover"
-        onError={(e) => {
-          // Fallback to a high-quality generic interior image
-          (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400&q=80";
-        }}
-      />
+      <div 
+        className="cursor-pointer relative group"
+        onClick={handleImageClick}
+      >
+        <img 
+          src={imageUrl}
+          alt={`${venue.name} interior`}
+          className="w-full h-48 object-cover transition-transform group-hover:scale-105"
+          onError={(e) => {
+            // Fallback to a high-quality generic interior image
+            (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400&q=80";
+          }}
+        />
+        <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-200 flex items-center justify-center">
+          <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-white bg-opacity-90 rounded-full p-2">
+            <ExternalLink size={16} className="text-gray-700" />
+          </div>
+        </div>
+      </div>
       <CardContent className="p-6">
         <div className="flex items-center justify-between mb-3">
           <h4 className="font-bold text-gray-900 truncate">{venue.name}</h4>
@@ -137,6 +153,12 @@ export default function VenueCard({ venue }: VenueCardProps) {
               variant="ghost"
               size="sm"
               className="p-2 text-gray-400 hover:text-primary"
+              onClick={() => {
+                const searchQuery = `${venue.name} ${venue.neighborhood}`;
+                const googleMapsUrl = `https://www.google.com/maps/search/${encodeURIComponent(searchQuery)}`;
+                window.open(googleMapsUrl, '_blank');
+              }}
+              title="View on Google Maps"
             >
               <ExternalLink size={16} />
             </Button>
