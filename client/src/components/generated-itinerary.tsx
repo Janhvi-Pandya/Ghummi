@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import VenueCard from "./venue-card";
 import ChatInterface from "./chat-interface";
+import ItineraryEditor from "./itinerary-editor";
 import { 
   Palette, 
   Download, 
@@ -26,6 +27,7 @@ interface GeneratedItineraryProps {
 export default function GeneratedItinerary({ itinerary, onBack }: GeneratedItineraryProps) {
   const [activeDay, setActiveDay] = useState(1);
   const [currentItinerary, setCurrentItinerary] = useState(itinerary);
+  const [showEditor, setShowEditor] = useState(false);
 
   const handleItineraryUpdate = (updatedItinerary: GeneratedItinerary) => {
     setCurrentItinerary(updatedItinerary);
@@ -172,11 +174,26 @@ export default function GeneratedItinerary({ itinerary, onBack }: GeneratedItine
         </div>
       </section>
 
-      {/* Chat Interface */}
-      <ChatInterface 
-        itinerary={currentItinerary}
-        onItineraryUpdate={handleItineraryUpdate}
-      />
+      {/* Editing/Chat Interface */}
+      {showEditor ? (
+        <section className="py-8 bg-gray-50">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="mb-6">
+              <h2 className="text-2xl font-bold text-gray-900 mb-2">Edit Your Itinerary</h2>
+              <p className="text-gray-600">Add or remove places, or change how many venues you visit each day.</p>
+            </div>
+            <ItineraryEditor 
+              itinerary={currentItinerary}
+              onItineraryUpdated={handleItineraryUpdate}
+            />
+          </div>
+        </section>
+      ) : (
+        <ChatInterface 
+          itinerary={currentItinerary}
+          onItineraryUpdate={handleItineraryUpdate}
+        />
+      )}
     </div>
   );
 }

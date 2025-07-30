@@ -10,7 +10,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Generate itinerary from user input
   app.post("/api/itinerary/generate", async (req, res) => {
     try {
-      const { userInput, destination, days: requestedDays = 3 } = req.body;
+      const { userInput, destination, days: requestedDays = 3, venuesPerDay = 4 } = req.body;
       
       if (!userInput || !destination) {
         return res.status(400).json({ message: "User input and destination are required" });
@@ -23,7 +23,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const qllooVenues = await qllooService.searchByTasteProfile(tasteProfile, destination);
       
       // Step 3: Generate itinerary with OpenAI
-      const generatedDays = await openaiService.generateItinerary(destination, tasteProfile, qllooVenues, requestedDays);
+      const generatedDays = await openaiService.generateItinerary(destination, tasteProfile, qllooVenues, requestedDays, venuesPerDay);
       
       // Step 4: Store itinerary
       const itinerary = await storage.createItinerary({
@@ -157,6 +157,115 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error("Error searching venues:", error);
       res.status(500).json({ 
         message: "Failed to search venues",
+        error: (error as Error).message 
+      });
+    }
+  });
+
+  // Edit itinerary - add/remove venues, change venue count per day
+  app.post("/api/itinerary/:id/edit", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { day, action, venueId, newVenueCount, preferences } = req.body;
+      
+      const itinerary = await storage.getItinerary(id);
+      if (!itinerary) {
+        return res.status(404).json({ message: "Itinerary not found" });
+      }
+
+      const days = itinerary.venues as any[];
+      const targetDay = days.find(d => d.day === day);
+      
+      if (!targetDay) {
+        return res.status(400).json({ message: "Invalid day specified" });
+      }
+
+      let updatedDays = [...days];
+      let explanation = "";
+
+      switch (action) {
+        case 'add_venue':
+          // Get additional venues from Qloo
+          const additionalVenues = await qllooService.searchByTasteProfile(
+            itinerary.tasteProfile as any, 
+            itinerary.destination
+          );
+          
+          if (additionalVenues.length > 0) {
+            const newVenue = additionalVenues[0];
+            // Add to afternoon section by default
+            const afternoonSection = targetDay.sections.find((s: any) => s.timeOfDay === 'afternoon');
+            if (afternoonSection) {
+              afternoonSection.venues.push({
+                name: newVenue.name,
+                category: newVenue.category,
+                description: newVenue.description,
+                neighborhood: newVenue.location.neighborhood || newVenue.location.city,
+                culturalAlignment: `This venue aligns with your taste preferences: ${newVenue.attributes.join(', ')}`,
+                timeOfDay: 'afternoon',
+                day: day,
+                imageUrl: newVenue.imageUrl,
+                address: `${newVenue.location.neighborhood}, ${newVenue.location.city}`
+              });
+              explanation = `Added ${newVenue.name} to your afternoon in ${newVenue.location.neighborhood}`;
+            }
+          }
+          break;
+          
+        case 'remove_venue':
+          // Remove venue from all sections
+          targetDay.sections.forEach((section: any) => {
+            section.venues = section.venues.filter((v: any) => v.name !== venueId);
+          });
+          explanation = `Removed venue from day ${day}`;
+          break;
+          
+        case 'change_venues_count':
+          if (newVenueCount && newVenueCount !== targetDay.sections.reduce((total: number, section: any) => total + section.venues.length, 0)) {
+            // Regenerate day with new venue count
+            const qllooVenues = await qllooService.searchByTasteProfile(itinerary.tasteProfile as any, itinerary.destination);
+            const newDay = await openaiService.generateItinerary(
+              itinerary.destination, 
+              itinerary.tasteProfile as any, 
+              qllooVenues, 
+              1, 
+              newVenueCount
+            );
+            
+            if (newDay.length > 0) {
+              updatedDays = updatedDays.map(d => d.day === day ? { ...newDay[0], day } : d);
+              explanation = `Updated day ${day} to include ${newVenueCount} venues`;
+            }
+          }
+          break;
+      }
+
+      // Update stored itinerary
+      const updated = await storage.updateItinerary(id, {
+        venues: updatedDays
+      });
+
+      // Add assistant response about the edit
+      await storage.addChatMessage({
+        itineraryId: id,
+        role: "assistant",
+        content: explanation
+      });
+
+      const allMessages = await storage.getChatMessages(id);
+
+      res.json({
+        id: updated?.id,
+        destination: updated?.destination,
+        tasteProfile: updated?.tasteProfile,
+        days: updated?.venues,
+        chatMessages: allMessages,
+        explanation
+      });
+    } catch (error) {
+      console.error("Error editing itinerary:", error);
+      res.status(500).json({ 
+        message: "Failed to edit itinerary",
         error: (error as Error).message 
       });
     }

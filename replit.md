@@ -16,6 +16,9 @@ TailorTrip is a taste-based travel itinerary generator that creates personalized
 - ✅ Added clickable venue images and external link buttons
 - ✅ Implemented customizable itinerary days (1-7 days)
 - ✅ Enhanced venue cards with hover effects and Google Maps integration
+- ✅ Added customizable venues per day (3-6 places)
+- ✅ Created full itinerary editing interface with add/remove venues
+- ✅ Enhanced location-based recommendations for accuracy
 
 ## User Preferences
 

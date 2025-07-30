@@ -48,7 +48,8 @@ export class OpenAIService {
     destination: string, 
     tasteProfile: TasteProfile, 
     qllooVenues: any[],
-    days: number = 3
+    days: number = 3,
+    venuesPerDay: number = 4
   ): Promise<ItineraryDay[]> {
     try {
       const response = await openai.chat.completions.create({
@@ -66,6 +67,7 @@ export class OpenAIService {
             - Explain WHY each venue matches the user's taste
             - Focus on cultural fit over popularity
             - Include hidden gems and local-only spots specific to ${destination}
+            - Include ${venuesPerDay} venues per day distributed across time periods
             - Group activities by time of day: morning (9AM-12PM), afternoon (1PM-5PM), evening (7PM-11PM)
             - Be warm, intelligent, and culturally savvy in explanations
             - Use real neighborhood names from ${destination}

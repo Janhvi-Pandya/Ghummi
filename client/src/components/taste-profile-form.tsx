@@ -16,6 +16,7 @@ const tasteProfileSchema = z.object({
   userInput: z.string().min(10, "Please provide more details about your preferences"),
   destination: z.string().min(2, "Please specify your destination"),
   days: z.number().min(1, "Must be at least 1 day").max(7, "Maximum 7 days"),
+  venuesPerDay: z.number().min(3, "Must be at least 3 venues").max(6, "Maximum 6 venues per day").optional(),
 });
 
 type TasteProfileForm = z.infer<typeof tasteProfileSchema>;
@@ -35,12 +36,17 @@ export default function TasteProfileForm({ onSubmit, onItineraryGenerated }: Tas
       userInput: "",
       destination: "",
       days: 3,
+      venuesPerDay: 4,
     },
   });
 
   const generateItineraryMutation = useMutation({
     mutationFn: async (data: TasteProfileForm) => {
-      const response = await apiRequest("POST", "/api/itinerary/generate", data);
+      const requestData = {
+        ...data,
+        venuesPerDay: data.venuesPerDay || 4
+      };
+      const response = await apiRequest("POST", "/api/itinerary/generate", requestData);
       return response.json();
     },
     onSuccess: (data) => {
@@ -150,10 +156,31 @@ export default function TasteProfileForm({ onSubmit, onItineraryGenerated }: Tas
                             </FormItem>
                           )}
                         />
+                        <FormField
+                          control={form.control}
+                          name="venuesPerDay"
+                          render={({ field }) => (
+                            <FormItem className="w-40">
+                              <FormLabel className="text-sm text-gray-700">Places per day</FormLabel>
+                              <FormControl>
+                                <Input
+                                  type="number"
+                                  min="3"
+                                  max="6"
+                                  {...field}
+                                  onChange={(e) => field.onChange(parseInt(e.target.value))}
+                                  className="p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
+                                  placeholder="4"
+                                />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
                         <div className="flex-1">
-                          <label className="text-sm text-gray-700 block mb-2">Days</label>
+                          <label className="text-sm text-gray-700 block mb-2">Itinerary</label>
                           <div className="text-sm text-gray-500 p-3 bg-gray-50 rounded-xl">
-                            {form.watch("days") || 3} day{(form.watch("days") || 3) !== 1 ? 's' : ''} in {destination || 'your destination'}
+                            {form.watch("days") || 3} day{(form.watch("days") || 3) !== 1 ? 's' : ''} • {form.watch("venuesPerDay") || 4} places per day in {destination || 'your destination'}
                           </div>
                         </div>
                       </div>

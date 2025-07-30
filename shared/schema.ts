@@ -91,6 +91,22 @@ export interface ItinerarySection {
   venues: Venue[];
 }
 
+export interface ItineraryRequest {
+  destination: string;
+  tasteProfile: TasteProfile;
+  days: number;
+  venuesPerDay?: number;
+}
+
+export interface EditItineraryRequest {
+  itineraryId: string;
+  day: number;
+  action: 'add_venue' | 'remove_venue' | 'replace_venue' | 'change_venues_count';
+  venueId?: string;
+  newVenueCount?: number;
+  preferences?: string;
+}
+
 export interface ModificationRequest {
   itineraryId: string;
   request: string;
