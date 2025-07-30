@@ -84,7 +84,7 @@ export class OpenAIService {
                           "culturalAlignment": "Specific taste connection explanation",
                           "timeOfDay": "morning",
                           "day": 1,
-                          "imageUrl": "appropriate unsplash URL",
+                          "imageUrl": null,
                           "address": "approximate address"
                         }
                       ]

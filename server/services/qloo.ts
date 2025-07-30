@@ -14,6 +14,7 @@ export interface QlooVenue {
   culturalScore: number;
   attributes: string[];
   description?: string;
+  imageUrl?: string;
 }
 
 export class QlooService {
@@ -74,7 +75,8 @@ export class QlooService {
           },
           culturalScore: 0.92,
           attributes: ["minimalist", "california_style", "single_origin", "natural_light"],
-          description: "California-born coffee chain with minimalist aesthetic"
+          description: "California-born coffee chain with minimalist aesthetic",
+          imageUrl: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400&q=80"
         },
         {
           id: "venue_2", 
@@ -88,7 +90,8 @@ export class QlooService {
           },
           culturalScore: 0.89,
           attributes: ["curated", "design_focused", "art_books", "architectural"],
-          description: "Curated bookstore focusing on design, art, and culture"
+          description: "Curated bookstore focusing on design, art, and culture",
+          imageUrl: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400&q=80"
         },
         {
           id: "venue_3",
@@ -102,7 +105,8 @@ export class QlooService {
           },
           culturalScore: 0.95,
           attributes: ["tadao_ando", "geometric", "cutting_edge", "architectural"],
-          description: "Tadao Ando's architectural masterpiece for design exhibitions"
+          description: "Tadao Ando's architectural masterpiece for design exhibitions",
+          imageUrl: "https://images.unsplash.com/photo-1518674660708-0e2c0473e68e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400&q=80"
         },
         {
           id: "venue_4",
@@ -116,7 +120,8 @@ export class QlooService {
           },
           culturalScore: 0.88,
           attributes: ["intimate", "jazz", "vinyl", "sophisticated"],
-          description: "Hidden jazz bar with vinyl collection and live performances"
+          description: "Hidden jazz bar with vinyl collection and live performances",
+          imageUrl: "https://images.unsplash.com/photo-1566737236500-c8ac43014a8e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400&q=80"
         },
         {
           id: "venue_5",
@@ -130,7 +135,8 @@ export class QlooService {
           },
           culturalScore: 0.91,
           attributes: ["botanical", "natural_light", "seasonal", "aesthetic"],
-          description: "Restaurant inside a flower shop with fresh flowers and natural light"
+          description: "Restaurant inside a flower shop with fresh flowers and natural light",
+          imageUrl: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400&q=80"
         }
       ];
 
@@ -156,7 +162,8 @@ export class QlooService {
       },
       culturalScore: venue.cultural_score || venue.relevance_score || 0.8,
       attributes: venue.attributes || venue.tags || [],
-      description: venue.description || venue.summary || ''
+      description: venue.description || venue.summary || '',
+      imageUrl: venue.image_url || venue.photo_url || null
     }));
   }
 

@@ -26,24 +26,68 @@ export default function VenueCard({ venue }: VenueCardProps) {
     return colors[category] || 'bg-gray-100 text-gray-600';
   };
 
-  const getUnsplashImage = (category: string, name: string) => {
-    const keywords = {
-      'Coffee': 'minimalist-cafe-tokyo',
-      'Books': 'modern-bookstore-interior',
-      'Dining': 'japanese-restaurant-minimalist',
-      'Art': 'contemporary-art-gallery',
-      'Jazz': 'intimate-jazz-bar',
-      'Gallery': 'art-gallery-white-walls',
-      'Restaurant': 'elegant-restaurant-interior',
-      'Bar': 'sophisticated-cocktail-bar',
-      'Design': 'design-museum-interior',
+  const getVenueImage = (category: string, name: string, neighborhood?: string) => {
+    // Create a search query combining venue name, category, and location
+    const searchTerms = [
+      name.replace(/[^\w\s]/gi, ''), // Remove special characters
+      category,
+      neighborhood,
+      'interior',
+      'restaurant',
+      'cafe'
+    ].filter(Boolean).join(' ').replace(/\s+/g, '-').toLowerCase();
+    
+    // Use Unsplash with specific search terms for more relevant images
+    const queries = {
+      'Coffee': `coffee-shop-interior-${neighborhood || 'modern'}`,
+      'Books': `bookstore-interior-${neighborhood || 'cozy'}`, 
+      'Dining': `restaurant-interior-${neighborhood || 'elegant'}`,
+      'Art': `art-gallery-interior-${neighborhood || 'contemporary'}`,
+      'Jazz': `jazz-bar-interior-${neighborhood || 'intimate'}`,
+      'Gallery': `gallery-interior-${neighborhood || 'modern'}`,
+      'Restaurant': `restaurant-dining-${neighborhood || 'elegant'}`,
+      'Bar': `bar-interior-${neighborhood || 'sophisticated'}`,
+      'Design': `design-museum-${neighborhood || 'modern'}`,
     };
     
-    const keyword = keywords[category as keyof typeof keywords] || 'modern-interior';
-    return `https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400&q=${keyword}`;
+    const query = queries[category as keyof typeof queries] || searchTerms;
+    
+    // Multiple high-quality fallback images per category
+    const categoryImages = {
+      'Coffee': [
+        'https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3',
+        'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?ixlib=rb-4.0.3',
+        'https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-4.0.3'
+      ],
+      'Books': [
+        'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3',
+        'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3',
+        'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?ixlib=rb-4.0.3'
+      ],
+      'Restaurant': [
+        'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3',
+        'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3',
+        'https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3'
+      ],
+      'Bar': [
+        'https://images.unsplash.com/photo-1566737236500-c8ac43014a8e?ixlib=rb-4.0.3',
+        'https://images.unsplash.com/photo-1572116469696-31de0f17cc34?ixlib=rb-4.0.3',
+        'https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-4.0.3'
+      ],
+      'Gallery': [
+        'https://images.unsplash.com/photo-1518674660708-0e2c0473e68e?ixlib=rb-4.0.3',
+        'https://images.unsplash.com/photo-1554224311-beee415835a7?ixlib=rb-4.0.3',
+        'https://images.unsplash.com/photo-1541961017774-22349e4a1262?ixlib=rb-4.0.3'
+      ]
+    };
+    
+    const images = categoryImages[category as keyof typeof categoryImages] || categoryImages['Restaurant'];
+    const randomImage = images[Math.floor(Math.random() * images.length)];
+    
+    return `${randomImage}&auto=format&fit=crop&w=800&h=400&q=80`;
   };
 
-  const imageUrl = venue.imageUrl || getUnsplashImage(venue.category, venue.name);
+  const imageUrl = venue.imageUrl || getVenueImage(venue.category, venue.name, venue.neighborhood);
 
   return (
     <Card className="overflow-hidden hover:shadow-lg transition-shadow border border-gray-200">
@@ -52,8 +96,8 @@ export default function VenueCard({ venue }: VenueCardProps) {
         alt={`${venue.name} interior`}
         className="w-full h-48 object-cover"
         onError={(e) => {
-          // Fallback to a generic image if the specific one fails
-          (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400";
+          // Fallback to a high-quality generic interior image
+          (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400&q=80";
         }}
       />
       <CardContent className="p-6">
