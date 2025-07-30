@@ -2,7 +2,7 @@ export interface QlooVenue {
   id: string;
   name: string;
   category: string;
-  subcategory: string;
+  subcategory?: string;
   location: {
     city: string;
     neighborhood?: string;
@@ -17,9 +17,9 @@ export interface QlooVenue {
   imageUrl?: string;
 }
 
-export class QlooService {
-  private apiKey: string;
+class QlooService {
   private baseUrl = "https://api.qloo.com/v1";
+  private apiKey: string;
 
   constructor() {
     this.apiKey = process.env.QLOO_API_KEY || process.env.QLOO_API_KEY_ENV_VAR || "default_key";
@@ -42,7 +42,9 @@ export class QlooService {
           location: destination,
           taste_profile: tasteReferences,
           categories: categories,
-          limit: 20
+          limit: 20,
+          radius: 25000, // 25km radius
+          country_filter: this.getCountryFromDestination(destination)
         })
       });
 
@@ -61,89 +63,205 @@ export class QlooService {
   }
 
   private getFallbackVenues(destination: string): QlooVenue[] {
-    // Curated venues as fallback when API is unavailable
-    const mockVenues: QlooVenue[] = [
+    // Location-specific curated venues as fallback when API is unavailable
+    return this.getLocationSpecificVenues(destination);
+  }
+
+  private getLocationSpecificVenues(destination: string): QlooVenue[] {
+    const city = destination.toLowerCase();
+    
+    // Tokyo venues
+    if (city.includes('tokyo') || city.includes('japan')) {
+      return [
         {
-          id: "venue_1",
-          name: "Blue Bottle Coffee Shinjuku",
-          category: "cafe",
-          subcategory: "specialty_coffee",
+          id: "tokyo_blue_bottle",
+          name: "Blue Bottle Coffee Shibuya",
+          category: "cafes",
+          subcategory: "coffee_shop",
           location: {
-            city: destination,
-            neighborhood: "Shinjuku",
-            coordinates: { lat: 35.6762, lng: 139.7043 }
-          },
-          culturalScore: 0.92,
-          attributes: ["minimalist", "california_style", "single_origin", "natural_light"],
-          description: "California-born coffee chain with minimalist aesthetic",
-          imageUrl: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400&q=80"
-        },
-        {
-          id: "venue_2", 
-          name: "Shibuya Publishing & Booksellers",
-          category: "bookstore",
-          subcategory: "design_books",
-          location: {
-            city: destination,
+            city: "Tokyo",
             neighborhood: "Shibuya",
             coordinates: { lat: 35.6598, lng: 139.7006 }
           },
-          culturalScore: 0.89,
-          attributes: ["curated", "design_focused", "art_books", "architectural"],
-          description: "Curated bookstore focusing on design, art, and culture",
+          culturalScore: 0.92,
+          attributes: ["minimalist", "california_style", "single_origin", "natural_light"],
+          description: "California-born coffee chain with minimalist aesthetic and high-quality beans",
+          imageUrl: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400&q=80"
+        },
+        {
+          id: "tokyo_tsutaya_books",
+          name: "Tsutaya Books Daikanyama",
+          category: "bookstores",
+          subcategory: "design_bookstore",
+          location: {
+            city: "Tokyo",
+            neighborhood: "Daikanyama",
+            coordinates: { lat: 35.6507, lng: 139.6989 }
+          },
+          culturalScore: 0.95,
+          attributes: ["curated", "design_focused", "architectural", "cultural"],
+          description: "Iconic three-story bookstore with curated design, architecture, and art books",
           imageUrl: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400&q=80"
         },
         {
-          id: "venue_3",
-          name: "21_21 Design Sight",
-          category: "gallery",
-          subcategory: "design_museum", 
+          id: "tokyo_mori_art",
+          name: "Mori Art Museum",
+          category: "galleries",
+          subcategory: "contemporary_art",
           location: {
-            city: destination,
+            city: "Tokyo",
             neighborhood: "Roppongi",
             coordinates: { lat: 35.6654, lng: 139.7311 }
           },
+          culturalScore: 0.94,
+          attributes: ["contemporary", "cutting_edge", "international", "city_views"],
+          description: "Contemporary art museum on the 52nd floor with rotating exhibitions and Tokyo views",
+          imageUrl: "https://images.unsplash.com/photo-1518674660708-0e2c0473e68e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400&q=80"
+        }
+      ];
+    }
+
+    // Paris venues
+    if (city.includes('paris') || city.includes('france')) {
+      return [
+        {
+          id: "paris_cafe_de_flore",
+          name: "Café de Flore",
+          category: "cafes",
+          subcategory: "historic_cafe",
+          location: {
+            city: "Paris",
+            neighborhood: "Saint-Germain-des-Prés",
+            coordinates: { lat: 48.8542, lng: 2.3320 }
+          },
+          culturalScore: 0.96,
+          attributes: ["historic", "literary", "intellectual", "parisian"],
+          description: "Historic literary café frequented by Sartre, de Beauvoir, and other intellectuals",
+          imageUrl: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400&q=80"
+        },
+        {
+          id: "paris_shakespeare_company",
+          name: "Shakespeare and Company",
+          category: "bookstores",
+          subcategory: "english_bookstore",
+          location: {
+            city: "Paris",
+            neighborhood: "Latin Quarter",
+            coordinates: { lat: 48.8527, lng: 2.3471 }
+          },
+          culturalScore: 0.98,
+          attributes: ["literary", "historic", "english_books", "bohemian"],
+          description: "Legendary English-language bookstore and literary meeting place since 1951",
+          imageUrl: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400&q=80"
+        }
+      ];
+    }
+
+    // New York venues
+    if (city.includes('new york') || city.includes('nyc') || city.includes('manhattan')) {
+      return [
+        {
+          id: "nyc_mcnally_jackson",
+          name: "McNally Jackson Books",
+          category: "bookstores",
+          subcategory: "independent_bookstore",
+          location: {
+            city: "New York",
+            neighborhood: "SoHo",
+            coordinates: { lat: 40.7209, lng: -74.0007 }
+          },
+          culturalScore: 0.93,
+          attributes: ["independent", "curated", "literary", "downtown"],
+          description: "Independent bookstore with carefully curated selection and regular author events",
+          imageUrl: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400&q=80"
+        },
+        {
+          id: "nyc_moma",
+          name: "Museum of Modern Art",
+          category: "galleries",
+          subcategory: "modern_art",
+          location: {
+            city: "New York",
+            neighborhood: "Midtown",
+            coordinates: { lat: 40.7614, lng: -73.9776 }
+          },
           culturalScore: 0.95,
-          attributes: ["tadao_ando", "geometric", "cutting_edge", "architectural"],
-          description: "Tadao Ando's architectural masterpiece for design exhibitions",
+          attributes: ["modern_art", "iconic", "comprehensive", "educational"],
+          description: "World-renowned museum with unparalleled collection of modern and contemporary art",
+          imageUrl: "https://images.unsplash.com/photo-1518674660708-0e2c0473e68e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400&q=80"
+        }
+      ];
+    }
+
+    // London venues
+    if (city.includes('london') || city.includes('england') || city.includes('uk')) {
+      return [
+        {
+          id: "london_tate_modern",
+          name: "Tate Modern",
+          category: "galleries",
+          subcategory: "contemporary_art",
+          location: {
+            city: "London",
+            neighborhood: "Bankside",
+            coordinates: { lat: 51.5076, lng: -0.0994 }
+          },
+          culturalScore: 0.94,
+          attributes: ["contemporary", "industrial", "riverside", "free_admission"],
+          description: "Contemporary art gallery in a former power station with stunning Thames views",
           imageUrl: "https://images.unsplash.com/photo-1518674660708-0e2c0473e68e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400&q=80"
         },
         {
-          id: "venue_4",
-          name: "Bar Martha",
-          category: "bar",
-          subcategory: "jazz_bar",
+          id: "london_foyles",
+          name: "Foyles Charing Cross",
+          category: "bookstores",
+          subcategory: "flagship_bookstore",
           location: {
-            city: destination,
-            neighborhood: "Ebisu",
-            coordinates: { lat: 35.6469, lng: 139.7101 }
+            city: "London",
+            neighborhood: "Charing Cross",
+            coordinates: { lat: 51.5149, lng: -0.1290 }
           },
-          culturalScore: 0.88,
-          attributes: ["intimate", "jazz", "vinyl", "sophisticated"],
-          description: "Hidden jazz bar with vinyl collection and live performances",
-          imageUrl: "https://images.unsplash.com/photo-1566737236500-c8ac43014a8e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400&q=80"
-        },
-        {
-          id: "venue_5",
-          name: "Aoyama Flower Market TEA HOUSE",
-          category: "restaurant",
-          subcategory: "botanical_dining",
-          location: {
-            city: destination,
-            neighborhood: "Aoyama",
-            coordinates: { lat: 35.6717, lng: 139.7238 }
-          },
-          culturalScore: 0.91,
-          attributes: ["botanical", "natural_light", "seasonal", "aesthetic"],
-          description: "Restaurant inside a flower shop with fresh flowers and natural light",
-          imageUrl: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400&q=80"
+          culturalScore: 0.92,
+          attributes: ["flagship", "comprehensive", "literary_events", "central"],
+          description: "Iconic flagship bookstore with seven floors and extensive literary events program",
+          imageUrl: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400&q=80"
         }
       ];
+    }
 
-      // Filter venues based on taste references and categories passed to parent function
-      return mockVenues.filter(venue => 
-        venue.culturalScore > 0.8
-      );
+    // Default fallback venues that can work for any location
+    return [
+      {
+        id: "generic_local_cafe",
+        name: `Local Artisan Café in ${destination}`,
+        category: "cafes",
+        subcategory: "specialty_coffee",
+        location: {
+          city: destination,
+          neighborhood: "City Center",
+          coordinates: { lat: 0, lng: 0 }
+        },
+        culturalScore: 0.85,
+        attributes: ["local", "artisan", "specialty_coffee", "community"],
+        description: "Locally-owned café with specialty coffee and community atmosphere",
+        imageUrl: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400&q=80"
+      },
+      {
+        id: "generic_bookstore",
+        name: `Independent Bookstore in ${destination}`,
+        category: "bookstores",
+        subcategory: "independent",
+        location: {
+          city: destination,
+          neighborhood: "Arts District",
+          coordinates: { lat: 0, lng: 0 }
+        },
+        culturalScore: 0.88,
+        attributes: ["independent", "curated", "local_authors", "readings"],
+        description: "Independent bookstore supporting local authors and hosting literary events",
+        imageUrl: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400&q=80"
+      }
+    ];
   }
 
   private mapQlooResponse(venues: any[]): QlooVenue[] {
@@ -182,6 +300,34 @@ export class QlooService {
     return categoryMapping[category?.toLowerCase()] || category || 'venues';
   }
 
+  private getCountryFromDestination(destination: string): string {
+    const city = destination.toLowerCase();
+    
+    if (city.includes('tokyo') || city.includes('japan') || city.includes('osaka') || city.includes('kyoto')) {
+      return 'JP';
+    }
+    if (city.includes('paris') || city.includes('france') || city.includes('lyon') || city.includes('marseille')) {
+      return 'FR';
+    }
+    if (city.includes('london') || city.includes('england') || city.includes('uk') || city.includes('manchester') || city.includes('birmingham')) {
+      return 'GB';
+    }
+    if (city.includes('new york') || city.includes('nyc') || city.includes('los angeles') || city.includes('chicago') || city.includes('usa') || city.includes('america')) {
+      return 'US';
+    }
+    if (city.includes('berlin') || city.includes('munich') || city.includes('germany') || city.includes('hamburg')) {
+      return 'DE';
+    }
+    if (city.includes('rome') || city.includes('milan') || city.includes('italy') || city.includes('florence')) {
+      return 'IT';
+    }
+    if (city.includes('barcelona') || city.includes('madrid') || city.includes('spain') || city.includes('seville')) {
+      return 'ES';
+    }
+    
+    return ''; // Let API determine country if not recognized
+  }
+
   async getSimilarVenues(venueId: string, count: number = 5): Promise<QlooVenue[]> {
     try {
       const url = `${this.baseUrl}/cultural/venues/${venueId}/similar?limit=${count}`;
@@ -206,19 +352,16 @@ export class QlooService {
   }
 
   async searchByTasteProfile(tasteProfile: any, destination: string): Promise<QlooVenue[]> {
-    try {
-      // Extract key taste elements for Qloo search
-      const searchTerms = [
-        ...tasteProfile.aestheticPreferences,
-        ...tasteProfile.culturalAlignment,
-        ...tasteProfile.musicTaste,
-        ...tasteProfile.designTaste
-      ].slice(0, 10); // Limit search terms
+    const tasteReferences = [
+      ...(tasteProfile.aestheticPreferences || []),
+      ...(tasteProfile.culturalAlignment || []),
+      ...(tasteProfile.movieTaste || []),
+      ...(tasteProfile.musicTaste || []),
+      ...(tasteProfile.foodTaste || []),
+      ...(tasteProfile.designTaste || [])
+    ];
 
-      return this.findCulturallyAlignedVenues(destination, searchTerms);
-    } catch (error) {
-      throw new Error("Failed to search by taste profile: " + (error as Error).message);
-    }
+    return this.findCulturallyAlignedVenues(destination, tasteReferences);
   }
 }
 
