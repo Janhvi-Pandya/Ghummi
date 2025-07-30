@@ -1,0 +1,101 @@
+# TailorTrip - Cultural Travel Itinerary Generator
+
+## Overview
+
+TailorTrip is a taste-based travel itinerary generator that creates personalized, culturally intelligent travel recommendations. The application analyzes users' cultural preferences (films, music, food, design) and uses AI to generate custom itineraries that match their aesthetic and cultural alignment rather than just popular tourist destinations.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React 18 with TypeScript
+- **Styling**: Tailwind CSS with shadcn/ui component library
+- **Routing**: Wouter for lightweight client-side routing
+- **State Management**: TanStack Query for server state management
+- **Forms**: React Hook Form with Zod validation
+- **Build Tool**: Vite for fast development and optimized builds
+
+### Backend Architecture
+- **Runtime**: Node.js with Express.js
+- **Language**: TypeScript with ES modules
+- **API Design**: RESTful endpoints for itinerary generation and chat
+- **Development**: Hot reload with custom Vite integration
+- **Error Handling**: Centralized error middleware with structured responses
+
+### Data Storage
+- **Database**: PostgreSQL with Drizzle ORM
+- **Connection**: Neon Database serverless connection
+- **Schema**: Type-safe database operations with Drizzle
+- **Migrations**: Automated schema management via drizzle-kit
+- **Development Storage**: In-memory storage implementation for rapid prototyping
+
+## Key Components
+
+### AI Integration Services
+- **OpenAI Service**: GPT-4o for taste profile analysis and itinerary generation
+- **Qloo Service**: Cultural taste graph API for finding aligned venues and experiences
+- **Workflow**: User input → taste analysis → cultural mapping → venue matching → itinerary assembly
+
+### Core Features
+- **Taste Profile Analysis**: Natural language processing of user preferences
+- **Cultural Venue Matching**: Cross-domain recommendations (restaurants, bookstores, cafes, galleries)
+- **Interactive Chat**: Conversational itinerary modifications
+- **Multi-day Planning**: Organized by neighborhood to reduce travel fatigue
+- **Responsive Design**: Mobile-first UI with progressive enhancement
+
+### UI Components
+- **Form Interface**: Multi-step taste profile collection
+- **Processing States**: Visual feedback during AI generation
+- **Itinerary Display**: Day-by-day venue cards with cultural explanations
+- **Chat Interface**: Real-time modifications and suggestions
+- **Venue Cards**: Rich media with cultural alignment explanations
+
+## Data Flow
+
+1. **Input Collection**: User describes preferences in natural language
+2. **Taste Analysis**: OpenAI extracts cultural themes and aesthetic preferences
+3. **Cultural Mapping**: Qloo API finds venues with similar cultural DNA
+4. **Itinerary Generation**: AI assembles venues into logical multi-day plans
+5. **Interactive Refinement**: Users can chat to modify recommendations
+6. **Persistence**: Itineraries and chat history stored for session continuity
+
+## External Dependencies
+
+### AI Services
+- **OpenAI GPT-4o**: Natural language understanding and generation
+- **Qloo API**: Cultural taste graph and venue recommendations
+- **Environment Variables**: API keys managed through secure environment configuration
+
+### Database & Infrastructure
+- **Neon Database**: Serverless PostgreSQL for production
+- **Drizzle ORM**: Type-safe database operations and migrations
+- **Node.js**: Server runtime with Express framework
+
+### Frontend Libraries
+- **Radix UI**: Accessible component primitives
+- **Tailwind CSS**: Utility-first styling framework
+- **TanStack Query**: Server state management and caching
+- **React Hook Form**: Form handling with validation
+
+## Deployment Strategy
+
+### Development Environment
+- **Hot Reload**: Vite development server with Express API proxy
+- **Type Safety**: Shared TypeScript schemas between client and server
+- **Error Overlay**: Runtime error reporting in development
+- **Path Aliases**: Simplified imports with @ and @shared prefixes
+
+### Production Build
+- **Client**: Vite builds optimized React bundle to `dist/public`
+- **Server**: esbuild compiles TypeScript server to `dist/index.js`
+- **Static Serving**: Express serves built client files in production
+- **Environment**: Production mode enables optimizations and disables dev tools
+
+### Database Management
+- **Schema Evolution**: Drizzle migrations track database changes
+- **Type Generation**: Automatic TypeScript types from database schema
+- **Connection Pooling**: Neon serverless handles connection management
+- **Development**: In-memory storage allows rapid iteration without database setup
