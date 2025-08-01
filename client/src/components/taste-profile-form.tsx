@@ -168,7 +168,7 @@ export default function TasteProfileForm({ onSubmit, onItineraryGenerated }: Tas
                                   min="3"
                                   max="6"
                                   {...field}
-                                  onChange={(e) => field.onChange(parseInt(e.target.value))}
+                                  onChange={(e) => field.onChange(parseInt(e.target.value) || 4)}
                                   className="p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
                                   placeholder="4"
                                 />

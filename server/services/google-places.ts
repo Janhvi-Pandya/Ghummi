@@ -9,14 +9,15 @@ const PlacePhotoSchema = z.object({
 
 const PlaceDetailsSchema = z.object({
   result: z.object({
-    place_id: z.string(),
-    name: z.string(),
+    place_id: z.string().optional(),
+    name: z.string().optional(),
     photos: z.array(PlacePhotoSchema).optional(),
     rating: z.number().optional(),
     vicinity: z.string().optional(),
     formatted_address: z.string().optional()
-  }),
-  status: z.string()
+  }).optional(),
+  status: z.string(),
+  error_message: z.string().optional()
 });
 
 const PlaceSearchSchema = z.object({
@@ -27,7 +28,8 @@ const PlaceSearchSchema = z.object({
     vicinity: z.string().optional(),
     photos: z.array(PlacePhotoSchema).optional()
   })),
-  status: z.string()
+  status: z.string(),
+  error_message: z.string().optional()
 });
 
 class GooglePlacesService {
@@ -52,21 +54,26 @@ class GooglePlacesService {
       const url = `${this.baseUrl}/textsearch/json`;
       const params = new URLSearchParams({
         query,
-        key: this.apiKey,
-        fields: 'place_id,name,photos,rating'
+        key: this.apiKey
       });
 
       const response = await fetch(`${url}?${params}`);
       const data = await response.json();
       
+      console.log(`Google Places search for "${query}":`, data.status, data.results?.length || 0, 'results');
+      
       const parsed = PlaceSearchSchema.safeParse(data);
       if (!parsed.success || parsed.data.status !== 'OK') {
-        console.error('Google Places search failed:', data.status);
+        console.error('Google Places search failed:', data.status, data.error_message);
         return null;
       }
 
       // Return the first result's place_id
-      return parsed.data.results[0]?.place_id || null;
+      const placeId = parsed.data.results[0]?.place_id;
+      if (placeId) {
+        console.log(`Found place ID for "${venueName}":`, placeId);
+      }
+      return placeId || null;
     } catch (error) {
       console.error('Error searching Google Places:', error);
       return null;
@@ -90,15 +97,30 @@ class GooglePlacesService {
       const response = await fetch(`${url}?${params}`);
       const data = await response.json();
       
+      console.log(`Place details API response status:`, data.status);
+      console.log(`Place details result:`, JSON.stringify(data.result, null, 2));
+      
       const parsed = PlaceDetailsSchema.safeParse(data);
-      if (!parsed.success || parsed.data.status !== 'OK') {
-        console.error('Google Places details failed:', data.status);
+      if (!parsed.success) {
+        console.error('Google Places details parsing failed:', parsed.error);
+        return null;
+      }
+      
+      if (parsed.data.status !== 'OK') {
+        console.error('Google Places details failed:', data.status, data.error_message);
         return null;
       }
 
-      const photos = parsed.data.result.photos?.map(photo => 
+      if (!parsed.data.result || !parsed.data.result.photos || parsed.data.result.photos.length === 0) {
+        console.log('No photos found for place:', placeId);
+        return null;
+      }
+
+      const photos = parsed.data.result.photos.map(photo => 
         this.getPhotoUrl(photo.photo_reference, 400)
-      ) || [];
+      );
+
+      console.log(`Found ${photos.length} photos for place:`, placeId);
 
       return {
         photos,
@@ -144,12 +166,20 @@ class GooglePlacesService {
       }
     }
 
-    // Fallback to Unsplash with better search terms
-    const searchQuery = this.getCategorySearchQuery(category, location);
-    const unsplashUrl = `https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&q=80&w=400&auto=format&fit=crop`;
+    // Fallback to high-quality Unsplash images based on category
+    const categoryImages = {
+      'Coffee': 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&q=80&w=400&auto=format&fit=crop',
+      'Books': 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&q=80&w=400&auto=format&fit=crop',
+      'Restaurant': 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&q=80&w=400&auto=format&fit=crop',
+      'Bar': 'https://images.unsplash.com/photo-1566737236500-c8ac43014a8e?ixlib=rb-4.0.3&q=80&w=400&auto=format&fit=crop',
+      'Art': 'https://images.unsplash.com/photo-1518674660708-0e2c0473e68e?ixlib=rb-4.0.3&q=80&w=400&auto=format&fit=crop',
+      'Gallery': 'https://images.unsplash.com/photo-1518674660708-0e2c0473e68e?ixlib=rb-4.0.3&q=80&w=400&auto=format&fit=crop'
+    };
+    
+    const fallbackImage = categoryImages[category as keyof typeof categoryImages] || categoryImages['Restaurant'];
     
     return {
-      photoUrl: unsplashUrl,
+      photoUrl: fallbackImage,
       isGooglePhoto: false
     };
   }
