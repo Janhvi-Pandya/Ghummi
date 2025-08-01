@@ -101,19 +101,19 @@ export default function Home() {
                   </Button>
                 </div>
                 
-                {/* Taste Examples */}
+                {/* App Descriptive Words */}
                 <div className="mt-12 flex flex-wrap justify-center gap-3">
                   <span className="bg-white/60 backdrop-blur border border-gray-200 px-4 py-2 rounded-full text-sm text-gray-600 flex items-center">
-                    <Film className="mr-2 text-primary" size={14} />Wes Anderson films
+                    <Film className="mr-2 text-primary" size={14} />Cultural
                   </span>
                   <span className="bg-white/60 backdrop-blur border border-gray-200 px-4 py-2 rounded-full text-sm text-gray-600 flex items-center">
-                    <Music className="mr-2 text-secondary" size={14} />Japanese jazz
+                    <Music className="mr-2 text-secondary" size={14} />Personalized
                   </span>
                   <span className="bg-white/60 backdrop-blur border border-gray-200 px-4 py-2 rounded-full text-sm text-gray-600 flex items-center">
-                    <Coffee className="mr-2 text-accent" size={14} />Minimalist cafes
+                    <Coffee className="mr-2 text-accent" size={14} />Intelligent
                   </span>
                   <span className="bg-white/60 backdrop-blur border border-gray-200 px-4 py-2 rounded-full text-sm text-gray-600 flex items-center">
-                    <Book className="mr-2 text-emerald-500" size={14} />Independent bookstores
+                    <Book className="mr-2 text-emerald-500" size={14} />Discovery
                   </span>
                 </div>
               </div>
@@ -132,7 +132,7 @@ export default function Home() {
           <section id="examples" className="py-20 bg-white">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-center mb-16">
-                <h2 className="text-3xl font-bold text-gray-900 mb-4">See G<span className="font-serif italic">h</span>humi in Action</h2>
+                <h2 className="text-3xl font-bold text-gray-900 mb-4">See G<span className="font-serif italic">h</span>ummi in Action</h2>
                 <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                   Real examples of how taste preferences transform into personalized travel experiences
                 </p>

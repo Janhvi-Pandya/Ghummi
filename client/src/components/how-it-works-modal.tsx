@@ -12,7 +12,7 @@ export default function HowItWorksModal({ open, onOpenChange }: HowItWorksModalP
       <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="text-2xl font-bold text-center mb-4">
-            How G<span className="font-serif italic">h</span>humi Works
+            How G<span className="font-serif italic">h</span>ummi Works
           </DialogTitle>
           <DialogDescription className="text-center text-gray-600">
             Our three-API system creates truly personalized travel experiences by analyzing your taste and finding culturally aligned venues worldwide.
@@ -147,7 +147,7 @@ export default function HowItWorksModal({ open, onOpenChange }: HowItWorksModalP
                 }, 100);
               }}
             >
-              Try G<span className="font-serif italic">h</span>humi Now
+              Try G<span className="font-serif italic">h</span>ummi Now
             </Button>
           </div>
         </div>
