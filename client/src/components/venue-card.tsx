@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Heart, ExternalLink, MapPin } from "lucide-react";
+import { Heart, ExternalLink, MapPin, Camera, Star } from "lucide-react";
 import type { Venue } from "@shared/schema";
 
 interface VenueCardProps {
@@ -10,6 +10,11 @@ interface VenueCardProps {
 
 export default function VenueCard({ venue }: VenueCardProps) {
   const [isFavorited, setIsFavorited] = useState(false);
+  
+  // Access Google Places data if available
+  const venueWithGoogleData = venue as any;
+  const isGooglePhoto = venueWithGoogleData.isGooglePhoto;
+  const rating = venueWithGoogleData.rating;
 
   const getCategoryColor = (category: string) => {
     const colors: Record<string, string> = {
@@ -110,6 +115,28 @@ export default function VenueCard({ venue }: VenueCardProps) {
             (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400&q=80";
           }}
         />
+        {/* Photo source indicator */}
+        <div className="absolute top-3 left-3">
+          <div className={`flex items-center space-x-1 px-2 py-1 rounded-full text-xs font-medium ${
+            isGooglePhoto 
+              ? 'bg-green-500/90 text-white' 
+              : 'bg-gray-500/90 text-white'
+          }`}>
+            <Camera size={12} />
+            <span>{isGooglePhoto ? 'Real Photo' : 'Stock Photo'}</span>
+          </div>
+        </div>
+
+        {/* Rating indicator */}
+        {rating && (
+          <div className="absolute top-3 right-3">
+            <div className="flex items-center space-x-1 px-2 py-1 bg-yellow-500/90 rounded-full text-xs font-medium text-white">
+              <Star size={12} fill="currentColor" />
+              <span>{rating.toFixed(1)}</span>
+            </div>
+          </div>
+        )}
+
         <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-200 flex items-center justify-center">
           <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-white bg-opacity-90 rounded-full p-2">
             <ExternalLink size={16} className="text-gray-700" />

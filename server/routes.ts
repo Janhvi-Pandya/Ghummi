@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { openaiService } from "./services/openai";
 import { qllooService } from "./services/qloo";
+import { googlePlacesService } from "./services/google-places";
 import { insertItinerarySchema, insertChatMessageSchema } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -25,7 +26,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Step 3: Generate itinerary with OpenAI
       const generatedDays = await openaiService.generateItinerary(destination, tasteProfile, qllooVenues, requestedDays, venuesPerDay);
       
-      // Step 4: Store itinerary
+      // Step 4: Enhance with real venue photos from Google Places
+      for (const day of generatedDays) {
+        for (const section of day.sections) {
+          for (const venue of section.venues) {
+            try {
+              const photoData = await googlePlacesService.getVenuePhoto(
+                venue.name, 
+                venue.category, 
+                destination
+              );
+              venue.imageUrl = photoData.photoUrl;
+              (venue as any).isGooglePhoto = photoData.isGooglePhoto;
+              if (photoData.rating) {
+                (venue as any).rating = photoData.rating;
+              }
+            } catch (error) {
+              console.error(`Failed to get photo for ${venue.name}:`, error);
+              // Keep existing fallback image
+            }
+          }
+        }
+      }
+      
+      // Step 5: Store itinerary
       const itinerary = await storage.createItinerary({
         userInput,
         destination,
@@ -266,6 +290,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error("Error editing itinerary:", error);
       res.status(500).json({ 
         message: "Failed to edit itinerary",
+        error: (error as Error).message 
+      });
+    }
+  });
+
+  // Get venue photos endpoint
+  app.post("/api/venues/photos", async (req, res) => {
+    try {
+      const { venues, location } = req.body;
+      
+      if (!venues || !Array.isArray(venues)) {
+        return res.status(400).json({ message: "Venues array is required" });
+      }
+
+      const venuesWithPhotos = await googlePlacesService.getVenuePhotos(
+        venues.map(v => ({
+          name: v.name,
+          category: v.category,
+          location: location || v.location || 'Unknown'
+        }))
+      );
+
+      res.json({ venues: venuesWithPhotos });
+    } catch (error) {
+      console.error("Error getting venue photos:", error);
+      res.status(500).json({ 
+        message: "Failed to get venue photos", 
         error: (error as Error).message 
       });
     }
