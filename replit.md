@@ -42,10 +42,11 @@ Ghhumi is a taste-based travel itinerary generator powered by **Qloo's Cultural 
 - ✅ Fixed trip length and places per day controls to properly support 1-7 range
 - ✅ Updated server-side validation for proper 1-7 day and 1-7 places per day enforcement
 - ✅ Updated AI assistant branding throughout from TailorTrip to Ghhumi
-- ✅ Removed text export and enhanced PDF export with beautiful, professional design
-- ✅ Implemented stunning PDF export with brand colors, emojis, and visual hierarchy
-- ✅ Added working Google Maps links in PDF with proper formatting
-- ✅ Created color-coded sections, numbered venue circles, and background boxes in PDF
+- ✅ Removed text export option and simplified PDF export for functional use
+- ✅ Created simple, clean PDF export focused on saving info and working Google Maps links
+- ✅ Added comprehensive About, Contact, Privacy Policy, and Terms of Service pages
+- ✅ Updated navigation to include About and Help sections, removed blog/pricing links
+- ✅ Added proper contact email (pandyajanhvi00@gmail.com) throughout help sections
 - ✅ Added share functionality with Web Share API and clipboard fallback
 - ✅ Fixed venue count accuracy to match exact user requirements (4 places = exactly 4 places)
 - ✅ Improved AI prompting for precise venue distribution across time periods

@@ -6,6 +6,7 @@ import HowItWorksModal from "../components/how-it-works-modal";
 import { Compass, Play, Film, Music, Coffee, Book } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
+
 type AppState = 'input' | 'processing' | 'itinerary';
 
 export default function Home() {
@@ -56,6 +57,12 @@ export default function Home() {
               >
                 Examples
               </button>
+              <a href="/about" className="text-gray-600 hover:text-primary transition-colors cursor-pointer">
+                About
+              </a>
+              <a href="/contact" className="text-gray-600 hover:text-primary transition-colors cursor-pointer">
+                Help
+              </a>
               <Button 
                 className="bg-primary hover:bg-primary/90"
                 onClick={() => document.getElementById('taste-form')?.scrollIntoView({ behavior: 'smooth' })}
@@ -273,33 +280,36 @@ export default function Home() {
             <div>
               <h4 className="font-semibold mb-4">Product</h4>
               <ul className="space-y-2 text-gray-400">
-                <li><a href="#" className="hover:text-white transition-colors">How it works</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Examples</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Pricing</a></li>
+                <li><button 
+                  onClick={() => setShowHowItWorksModal(true)}
+                  className="hover:text-white transition-colors text-left"
+                >How it works</button></li>
+                <li><button 
+                  onClick={() => document.getElementById('examples')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="hover:text-white transition-colors text-left"
+                >Examples</button></li>
               </ul>
             </div>
             
             <div>
               <h4 className="font-semibold mb-4">Company</h4>
               <ul className="space-y-2 text-gray-400">
-                <li><a href="#" className="hover:text-white transition-colors">About</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Blog</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Careers</a></li>
+                <li><a href="/about" className="hover:text-white transition-colors">About</a></li>
+                <li><a href="/contact" className="hover:text-white transition-colors">Help & Contact</a></li>
               </ul>
             </div>
             
             <div>
-              <h4 className="font-semibold mb-4">Support</h4>
+              <h4 className="font-semibold mb-4">Legal</h4>
               <ul className="space-y-2 text-gray-400">
-                <li><a href="#" className="hover:text-white transition-colors">Help Center</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Privacy Policy</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Terms of Service</a></li>
+                <li><a href="/privacy" className="hover:text-white transition-colors">Privacy Policy</a></li>
+                <li><a href="/terms" className="hover:text-white transition-colors">Terms of Service</a></li>
               </ul>
             </div>
           </div>
           
           <div className="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
-            <p className="text-gray-400">&copy; 2024 TailorTrip. All rights reserved.</p>
+            <p className="text-gray-400">&copy; 2025 Ghhumi. All rights reserved.</p>
             <div className="flex space-x-4 mt-4 md:mt-0">
               <a href="#" className="text-gray-400 hover:text-white transition-colors">
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
