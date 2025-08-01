@@ -16,7 +16,7 @@ const tasteProfileSchema = z.object({
   userInput: z.string().min(10, "Please provide more details about your preferences"),
   destination: z.string().min(2, "Please specify your destination"),
   days: z.number().min(1, "Must be at least 1 day").max(7, "Maximum 7 days"),
-  venuesPerDay: z.number().min(3, "Must be at least 3 venues").max(6, "Maximum 6 venues per day").optional(),
+  venuesPerDay: z.number().min(1, "Must be at least 1 place").max(7, "Maximum 7 places per day"),
 });
 
 type TasteProfileForm = z.infer<typeof tasteProfileSchema>;
@@ -97,7 +97,7 @@ export default function TasteProfileForm({ onSubmit, onItineraryGenerated }: Tas
                   <Bot className="text-white" size={16} />
                 </div>
                 <div className="bg-white rounded-2xl rounded-tl-none p-4 shadow-sm flex-1">
-                  <p className="text-gray-700">Hi! I'm TailorTrip, your AI travel assistant. I'll create a personalized itinerary based on your unique taste. Tell me:</p>
+                  <p className="text-gray-700">Hi! I'm G<span className="font-serif italic">h</span>humi, your AI travel assistant. I'll create a personalized itinerary based on your unique taste. Tell me:</p>
                   <ul className="mt-3 space-y-1 text-sm text-gray-600">
                     <li>• What movies, music, or books do you love?</li>
                     <li>• What's your ideal cafe or restaurant vibe?</li>
@@ -165,8 +165,8 @@ export default function TasteProfileForm({ onSubmit, onItineraryGenerated }: Tas
                               <FormControl>
                                 <Input
                                   type="number"
-                                  min="3"
-                                  max="6"
+                                  min="1"
+                                  max="7"
                                   {...field}
                                   onChange={(e) => field.onChange(parseInt(e.target.value) || 4)}
                                   className="p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none"

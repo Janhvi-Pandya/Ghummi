@@ -20,6 +20,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "User input and destination are required" });
       }
 
+      // Validate parameters
+      const validDays = Math.min(Math.max(parseInt(requestedDays) || 3, 1), 7);
+      const validVenuesPerDay = Math.min(Math.max(parseInt(venuesPerDay) || 4, 1), 7);
+      
+      console.log(`[Itinerary] Generating ${validDays} day(s) with ${validVenuesPerDay} places per day for ${destination}`);
+
       // Step 1: Analyze taste profile with OpenAI
       const tasteProfile = await openaiService.analyzeTasteProfile(userInput, destination);
       
@@ -27,7 +33,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const qllooVenues = await qllooService.searchByTasteProfile(tasteProfile, destination);
       
       // Step 3: Generate itinerary with OpenAI
-      const generatedDays = await openaiService.generateItinerary(destination, tasteProfile, qllooVenues, requestedDays, venuesPerDay);
+      const generatedDays = await openaiService.generateItinerary(destination, tasteProfile, qllooVenues, validDays, validVenuesPerDay);
       
       // Step 4: Enhance with real venue photos from Google Places
       for (const day of generatedDays) {
