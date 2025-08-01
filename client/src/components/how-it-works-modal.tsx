@@ -12,7 +12,7 @@ export default function HowItWorksModal({ open, onOpenChange }: HowItWorksModalP
       <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="text-2xl font-bold text-center mb-4">
-            How TailorTrip Works
+            How G<span className="font-serif italic">h</span>humi Works
           </DialogTitle>
           <DialogDescription className="text-center text-gray-600">
             Our three-API system creates truly personalized travel experiences by analyzing your taste and finding culturally aligned venues worldwide.
@@ -123,7 +123,7 @@ export default function HowItWorksModal({ open, onOpenChange }: HowItWorksModalP
 
           {/* What Makes Us Different */}
           <div className="text-center">
-            <h3 className="text-xl font-bold text-gray-900 mb-4">What Makes TailorTrip Different</h3>
+            <h3 className="text-xl font-bold text-gray-900 mb-4">What Makes G<span className="font-serif italic">h</span>humi Different</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="bg-white p-4 rounded-lg border border-gray-200">
                 <h4 className="font-semibold mb-2">Cultural Intelligence vs. Popularity</h4>
@@ -147,7 +147,7 @@ export default function HowItWorksModal({ open, onOpenChange }: HowItWorksModalP
                 }, 100);
               }}
             >
-              Try TailorTrip Now
+              Try G<span className="font-serif italic">h</span>humi Now
             </Button>
           </div>
         </div>

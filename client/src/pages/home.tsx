@@ -33,11 +33,15 @@ export default function Home() {
       <nav className="bg-white border-b border-gray-100 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
-            <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 gradient-primary rounded-lg flex items-center justify-center">
-                <Compass className="text-white" size={16} />
-              </div>
-              <span className="text-xl font-bold text-gray-900">TailorTrip</span>
+            <div className="flex items-center space-x-3">
+              <img 
+                src="/assets/ChatGPT Image Aug 1, 2025, 04_27_42 AM_1754047671843.png" 
+                alt="Ghhumi Logo" 
+                className="w-10 h-10 rounded-lg object-cover"
+              />
+              <span className="text-xl font-bold text-gray-900">
+                G<span className="font-serif italic">h</span>humi
+              </span>
             </div>
             <div className="hidden md:flex items-center space-x-6">
               <button 
@@ -46,7 +50,12 @@ export default function Home() {
               >
                 How it works
               </button>
-              <a href="#" className="text-gray-600 hover:text-primary transition-colors">Examples</a>
+              <button 
+                className="text-gray-600 hover:text-primary transition-colors cursor-pointer"
+                onClick={() => document.getElementById('examples')?.scrollIntoView({ behavior: 'smooth' })}
+              >
+                Examples
+              </button>
               <Button 
                 className="bg-primary hover:bg-primary/90"
                 onClick={() => document.getElementById('taste-form')?.scrollIntoView({ behavior: 'smooth' })}
@@ -69,7 +78,7 @@ export default function Home() {
                   Not Trends
                 </h1>
                 <p className="text-xl text-gray-600 mb-8">
-                  AI-powered travel assistant that creates personalized itineraries using cultural intelligence. 
+                  G<span className="font-serif italic">h</span>humi creates personalized itineraries using cultural intelligence. 
                   Discover hidden gems that match your aesthetic DNA, not tourist crowds.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -118,6 +127,110 @@ export default function Home() {
             />
           </div>
 
+          {/* Examples Section */}
+          <section id="examples" className="py-20 bg-white">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center mb-16">
+                <h2 className="text-3xl font-bold text-gray-900 mb-4">See G<span className="font-serif italic">h</span>humi in Action</h2>
+                <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+                  Real examples of how taste preferences transform into personalized travel experiences
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                {/* Example 1: Wes Anderson Fan */}
+                <div className="bg-gradient-to-br from-blue-50 to-indigo-100 rounded-2xl p-8 border border-blue-200">
+                  <div className="mb-6">
+                    <h3 className="text-xl font-bold text-gray-900 mb-3">The Wes Anderson Enthusiast</h3>
+                    <div className="bg-white/80 rounded-lg p-4 mb-4">
+                      <p className="text-sm text-gray-700 italic">
+                        "I love Wes Anderson films, Japanese jazz, minimalist design, and independent bookstores. 
+                        I'm drawn to symmetrical architecture and places with unique color palettes."
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-900">Tokyo Itinerary Generated:</h4>
+                    <div className="space-y-3">
+                      <div className="bg-white rounded-lg p-4 border-l-4 border-blue-500">
+                        <div className="flex items-center justify-between">
+                          <span className="font-medium">Tsutaya Bookstore</span>
+                          <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded">Bookstore</span>
+                        </div>
+                        <p className="text-sm text-gray-600 mt-1">Perfectly symmetrical interior design with clean lines</p>
+                      </div>
+                      <div className="bg-white rounded-lg p-4 border-l-4 border-purple-500">
+                        <div className="flex items-center justify-between">
+                          <span className="font-medium">Blue Note Tokyo</span>
+                          <span className="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded">Jazz Club</span>
+                        </div>
+                        <p className="text-sm text-gray-600 mt-1">Intimate jazz venue with exceptional acoustics</p>
+                      </div>
+                      <div className="bg-white rounded-lg p-4 border-l-4 border-green-500">
+                        <div className="flex items-center justify-between">
+                          <span className="font-medium">Cafe Aaliya</span>
+                          <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded">Cafe</span>
+                        </div>
+                        <p className="text-sm text-gray-600 mt-1">Retro aesthetic with geometric patterns</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Example 2: Indie Film Lover */}
+                <div className="bg-gradient-to-br from-purple-50 to-pink-100 rounded-2xl p-8 border border-purple-200">
+                  <div className="mb-6">
+                    <h3 className="text-xl font-bold text-gray-900 mb-3">The Indie Culture Explorer</h3>
+                    <div className="bg-white/80 rounded-lg p-4 mb-4">
+                      <p className="text-sm text-gray-700 italic">
+                        "I'm into French New Wave cinema, vinyl record collecting, artisanal coffee, 
+                        and small galleries. I prefer authentic, lived-in spaces over polished venues."
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-900">Paris Itinerary Generated:</h4>
+                    <div className="space-y-3">
+                      <div className="bg-white rounded-lg p-4 border-l-4 border-purple-500">
+                        <div className="flex items-center justify-between">
+                          <span className="font-medium">Cinémathèque Française</span>
+                          <span className="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded">Cinema</span>
+                        </div>
+                        <p className="text-sm text-gray-600 mt-1">Home to film archives and rare screenings</p>
+                      </div>
+                      <div className="bg-white rounded-lg p-4 border-l-4 border-orange-500">
+                        <div className="flex items-center justify-between">
+                          <span className="font-medium">Born Bad Records</span>
+                          <span className="text-xs bg-orange-100 text-orange-700 px-2 py-1 rounded">Record Store</span>
+                        </div>
+                        <p className="text-sm text-gray-600 mt-1">Underground vinyl haven for rare finds</p>
+                      </div>
+                      <div className="bg-white rounded-lg p-4 border-l-4 border-emerald-500">
+                        <div className="flex items-center justify-between">
+                          <span className="font-medium">Café de Flore</span>
+                          <span className="text-xs bg-emerald-100 text-emerald-700 px-2 py-1 rounded">Historic Cafe</span>
+                        </div>
+                        <p className="text-sm text-gray-600 mt-1">Literary heritage with authentic Parisian charm</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Call to Action */}
+              <div className="text-center mt-12">
+                <Button 
+                  size="lg"
+                  className="bg-primary hover:bg-primary/90 text-lg px-10 py-4 h-auto"
+                  onClick={() => document.getElementById('taste-form')?.scrollIntoView({ behavior: 'smooth' })}
+                >
+                  Create Your Personalized Itinerary
+                </Button>
+              </div>
+            </div>
+          </section>
 
         </>
       )}
@@ -144,11 +257,15 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div>
-              <div className="flex items-center space-x-2 mb-4">
-                <div className="w-8 h-8 gradient-primary rounded-lg flex items-center justify-center">
-                  <Compass className="text-white" size={16} />
-                </div>
-                <span className="text-xl font-bold">TailorTrip</span>
+              <div className="flex items-center space-x-3 mb-4">
+                <img 
+                  src="/assets/ChatGPT Image Aug 1, 2025, 04_27_42 AM_1754047671843.png" 
+                  alt="Ghhumi Logo" 
+                  className="w-8 h-8 rounded-lg object-cover"
+                />
+                <span className="text-xl font-bold">
+                  G<span className="font-serif italic">h</span>humi
+                </span>
               </div>
               <p className="text-gray-400">Travel by taste, not trends. Discover places that match your unique cultural preferences.</p>
             </div>

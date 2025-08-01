@@ -1,8 +1,8 @@
-# TailorTrip - Cultural Travel Itinerary Generator
+# Ghhumi - Cultural Travel Itinerary Generator
 
 ## Overview
 
-TailorTrip is a taste-based travel itinerary generator powered by **Qloo's Cultural AI** that creates personalized, culturally intelligent travel recommendations. The application analyzes users' cultural preferences (films, music, food, design) and uses Qloo's 3.7+ billion entity cultural knowledge graph to generate custom itineraries that match their aesthetic DNA rather than just popular tourist destinations.
+Ghhumi is a taste-based travel itinerary generator powered by **Qloo's Cultural AI** that creates personalized, culturally intelligent travel recommendations. The application analyzes users' cultural preferences (films, music, food, design) and uses Qloo's 3.7+ billion entity cultural knowledge graph to generate custom itineraries that match their aesthetic DNA rather than just popular tourist destinations.
 
 **Core Innovation:** Using Qloo's cultural taste graph to find venues that share aesthetic and cultural alignment with users' movie, music, and lifestyle preferences - creating truly personalized travel experiences beyond traditional tourist recommendations.
 
@@ -27,9 +27,14 @@ TailorTrip is a taste-based travel itinerary generator powered by **Qloo's Cultu
 - ✅ Created photo source indicators showing "Real Photo" vs "Stock Photo"
 - ✅ Built Famous Places feature showing iconic attractions for any destination
 - ✅ Added Famous Places page with real photos, ratings, and Google Maps integration
-- ✅ Created comprehensive "How it Works" section explaining the three-API system
+- ✅ Created comprehensive "How it Works" modal explaining the three-API system
 - ✅ Added detailed technology breakdown (OpenAI + Qloo + Google Places)
 - ✅ Removed redundant information and streamlined landing page content
+- ✅ Rebranded from "TailorTrip" to "Ghhumi" with calligraphic styling
+- ✅ Added cute travel mascot logo throughout the app (header, footer, modal)
+- ✅ Created comprehensive Examples section with real use cases
+- ✅ Added "Wes Anderson Enthusiast" and "Indie Culture Explorer" example personas
+- ✅ Streamlined navigation with modal-based "How it Works" popup
 
 ## User Preferences
 
