@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import VenueCard from "./venue-card";
-import ChatInterface from "./chat-interface";
+// Removed slow chat interface
 import ItineraryEditor from "./itinerary-editor";
 import { 
   Palette, 
@@ -188,8 +188,8 @@ export default function GeneratedItinerary({ itinerary, onBack }: GeneratedItine
         </div>
       </section>
 
-      {/* Editing/Chat Interface */}
-      {showEditor ? (
+      {/* Editing Interface */}
+      {showEditor && (
         <section className="py-8 bg-gray-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-6">
@@ -202,11 +202,6 @@ export default function GeneratedItinerary({ itinerary, onBack }: GeneratedItine
             />
           </div>
         </section>
-      ) : (
-        <ChatInterface 
-          itinerary={currentItinerary}
-          onItineraryUpdate={handleItineraryUpdate}
-        />
       )}
     </div>
   );

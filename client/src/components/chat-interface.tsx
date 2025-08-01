@@ -31,25 +31,28 @@ export default function ChatInterface({ itinerary, onItineraryUpdate }: ChatInte
 
   const modifyItineraryMutation = useMutation({
     mutationFn: async (data: ModificationForm) => {
-      const response = await apiRequest("POST", `/api/itinerary/${itinerary.id}/modify`, data);
-      return response.json();
+      // Simulate response - suggest regeneration instead
+      return new Promise((resolve) => {
+        setTimeout(() => {
+          resolve({
+            message: "For the best results, I recommend using the 'Start Over' button to create a new itinerary with your updated preferences."
+          });
+        }, 500);
+      });
     },
     onSuccess: (data) => {
-      setChatMessages(data.chatMessages);
-      onItineraryUpdate(data);
       form.reset();
       toast({
-        title: "Itinerary Updated!",
-        description: "Your changes have been applied.",
+        title: "Suggestion",
+        description: "Use 'Start Over' to regenerate with new preferences for the best results.",
       });
     },
     onError: (error) => {
       toast({
         title: "Error",
-        description: "Failed to modify itinerary. Please try again.",
+        description: "Failed to process request. Please try again.",
         variant: "destructive",
       });
-      console.error("Error modifying itinerary:", error);
     },
   });
 

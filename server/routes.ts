@@ -5,6 +5,9 @@ import { openaiService } from "./services/openai";
 import { qllooService } from "./services/qloo";
 import { googlePlacesService } from "./services/google-places";
 import { insertItinerarySchema, insertChatMessageSchema } from "@shared/schema";
+import OpenAI from "openai";
+
+const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
 export async function registerRoutes(app: Express): Promise<Server> {
   
@@ -306,7 +309,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.log(`[Famous Places] Getting famous places for: ${city}`);
 
       // Use OpenAI to get famous places information
-      const openaiService = new OpenAIService();
       
       const prompt = `You are a travel expert. List the top 8-10 most famous and iconic places to visit in ${city}. 
 
@@ -330,13 +332,20 @@ Format your response as a JSON array with this structure:
 
 Focus on the most iconic, must-see attractions that tourists should not miss. Include a mix of historical sites, cultural landmarks, and popular attractions.`;
 
-      const famousPlaces = await openaiService.generateItinerary(prompt, city);
+      const completion = await openai.chat.completions.create({
+        model: "gpt-4o",
+        messages: [{ role: "user", content: prompt }],
+        response_format: { type: "json_object" },
+      });
+
+      const famousPlaces = completion.choices[0].message.content;
       
       // Parse the response to extract the places array
       let places: any[] = [];
       try {
         // Try to parse as JSON first
-        places = JSON.parse(famousPlaces);
+        const responseData = JSON.parse(famousPlaces);
+        places = responseData.places || responseData;
       } catch {
         // If not JSON, try to extract JSON from the response
         const jsonMatch = famousPlaces.match(/\[[\s\S]*\]/);
@@ -344,7 +353,7 @@ Focus on the most iconic, must-see attractions that tourists should not miss. In
           places = JSON.parse(jsonMatch[0]);
         } else {
           // Fallback: create places from text response
-          const lines = famousPlaces.split('\n').filter(line => line.trim());
+          const lines = famousPlaces.split('\n').filter((line: string) => line.trim());
           places = lines.slice(0, 8).map((line: string, index: number) => ({
             name: line.replace(/^\d+\.\s*/, '').trim(),
             description: `Famous landmark in ${city}`,
@@ -357,13 +366,23 @@ Focus on the most iconic, must-see attractions that tourists should not miss. In
 
       // Get photos for each place using Google Places
       const placesWithPhotos = await Promise.all(places.map(async (place) => {
-        const photoData = await googlePlacesService.getVenuePhoto(place.name, place.category, city);
-        return {
-          ...place,
-          photoUrl: photoData?.photoUrl || 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?ixlib=rb-4.0.3&q=80&w=400&auto=format&fit=crop',
-          isGooglePhoto: photoData?.isGooglePhoto || false,
-          rating: photoData?.rating
-        };
+        try {
+          const photoData = await googlePlacesService.getVenuePhoto(place.name, place.category, city);
+          return {
+            ...place,
+            photoUrl: photoData?.photoUrl || null,
+            isGooglePhoto: photoData?.isGooglePhoto || false,
+            rating: photoData?.rating
+          };
+        } catch (error) {
+          console.log(`[Famous Places] No photo found for ${place.name}`);
+          return {
+            ...place,
+            photoUrl: null,
+            isGooglePhoto: false,
+            rating: null
+          };
+        }
       }));
 
       console.log(`[Famous Places] Found ${placesWithPhotos.length} famous places for ${city}`);
