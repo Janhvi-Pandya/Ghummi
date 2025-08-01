@@ -27,6 +27,9 @@ TailorTrip is a taste-based travel itinerary generator powered by **Qloo's Cultu
 - ✅ Created photo source indicators showing "Real Photo" vs "Stock Photo"
 - ✅ Built Famous Places feature showing iconic attractions for any destination
 - ✅ Added Famous Places page with real photos, ratings, and Google Maps integration
+- ✅ Created comprehensive "How it Works" section explaining the three-API system
+- ✅ Added detailed technology breakdown (OpenAI + Qloo + Google Places)
+- ✅ Removed redundant information and streamlined landing page content
 
 ## User Preferences
 
