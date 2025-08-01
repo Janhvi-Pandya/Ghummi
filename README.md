@@ -1,8 +1,8 @@
-# 🌍 Ghhumi - Cultural Travel AI
+# 🌍 Ghummi - Cultural Travel AI
 
 > Travel by taste, not trends. Discover places that match your unique cultural DNA.
 
-Ghhumi is an AI-powered travel companion that creates personalized, culturally intelligent itineraries using advanced taste profiling and cultural matching algorithms. Instead of showing popular tourist attractions, Ghhumi analyzes your aesthetic preferences through films, music, art, and design to find venues that truly resonate with your personal style.
+Ghummi is an AI-powered travel companion that creates personalized, culturally intelligent itineraries using advanced taste profiling and cultural matching algorithms. Instead of showing popular tourist attractions, Ghummi analyzes your aesthetic preferences through films, music, art, and design to find venues that truly resonate with your personal style.
 
 ## ✨ Features
 
@@ -30,7 +30,7 @@ Ghhumi is an AI-powered travel companion that creates personalized, culturally i
 
 ## 🚀 Live Demo
 
-**[Try Ghhumi Live](https://ghhumi.replit.app)** - Create your first culturally aligned itinerary
+**[Try Ghummi Live](https://ghummi.replit.app)** - Create your first culturally aligned itinerary
 
 ## 🛠️ Technology Stack
 
@@ -109,8 +109,8 @@ DATABASE_URL=your_database_url
 ### Installation
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/ghhumi-travel-ai.git
-cd ghhumi-travel-ai
+git clone https://github.com/yourusername/ghummi-travel-ai.git
+cd ghummi-travel-ai
 
 # Install dependencies
 npm install
@@ -128,7 +128,7 @@ npm run dev
 
 ## 🎨 Design Philosophy
 
-Ghhumi believes that the best travel experiences happen when you discover places that truly resonate with who you are, not just what's trending. Our cultural intelligence approach creates deeply personal connections between travelers and destinations.
+Ghummi believes that the best travel experiences happen when you discover places that truly resonate with who you are, not just what's trending. Our cultural intelligence approach creates deeply personal connections between travelers and destinations.
 
 ## 📄 License
 
@@ -142,7 +142,7 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 For questions, suggestions, or support:
 - **Email**: pandyajanhvi00@gmail.com
-- **Website**: [ghhumi.replit.app](https://ghhumi.replit.app)
+- **Website**: [ghummi.replit.app](https://ghummi.replit.app)
 
 ## 🙏 Acknowledgments
 

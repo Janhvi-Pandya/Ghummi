@@ -12,11 +12,11 @@ export default function Terms() {
             <div className="flex items-center space-x-3">
               <img 
                 src="/assets/ChatGPT Image Aug 1, 2025, 04_27_42 AM_1754047671843.png" 
-                alt="Ghhumi Logo" 
+                alt="Ghummi Logo" 
                 className="w-10 h-10 rounded-lg object-cover"
               />
               <span className="text-xl font-bold text-gray-900">
-                G<span className="font-serif italic">h</span>humi
+                G<span className="font-serif italic">h</span>ummi
               </span>
             </div>
             <Link href="/">
@@ -34,7 +34,7 @@ export default function Terms() {
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">Terms of Service</h1>
           <p className="text-xl text-gray-600">
-            Please read these terms carefully before using Ghhumi
+            Please read these terms carefully before using Ghummi
           </p>
           <p className="text-sm text-gray-500 mt-2">Last updated: August 1, 2025</p>
         </div>
@@ -46,7 +46,7 @@ export default function Terms() {
               <h2 className="text-xl font-bold text-gray-900 ml-3 m-0">Agreement to Terms</h2>
             </div>
             <p className="text-gray-700 m-0">
-              By accessing and using Ghhumi, you accept and agree to be bound by the terms and provision of this agreement.
+              By accessing and using Ghummi, you accept and agree to be bound by the terms and provision of this agreement.
             </p>
           </div>
 
@@ -57,7 +57,7 @@ export default function Terms() {
           
           <h3 className="text-lg font-semibold text-gray-900 mt-6 mb-3">Permitted Use</h3>
           <ul className="list-disc pl-6 space-y-2 text-gray-700">
-            <li>You may use Ghhumi for personal, non-commercial travel planning purposes</li>
+            <li>You may use Ghummi for personal, non-commercial travel planning purposes</li>
             <li>You may generate, view, and export itineraries for your own use</li>
             <li>You may share itineraries with friends and family</li>
             <li>You agree to provide accurate taste preferences to improve recommendations</li>
@@ -80,8 +80,8 @@ export default function Terms() {
           <div className="bg-gray-50 rounded-lg p-6 mb-6">
             <h3 className="text-lg font-semibold text-gray-900 mb-3">Our Content</h3>
             <ul className="list-disc pl-6 space-y-2 text-gray-700">
-              <li><strong>Software & Algorithms:</strong> All AI algorithms, software code, and technical implementations are proprietary to Ghhumi</li>
-              <li><strong>Branding:</strong> The Ghhumi name, logo, and visual design are our trademarks</li>
+              <li><strong>Software & Algorithms:</strong> All AI algorithms, software code, and technical implementations are proprietary to Ghummi</li>
+              <li><strong>Branding:</strong> The Ghummi name, logo, and visual design are our trademarks</li>
               <li><strong>Generated Content:</strong> While itineraries are created for you, the underlying technology and methodology remain our intellectual property</li>
             </ul>
           </div>
@@ -103,7 +103,7 @@ export default function Terms() {
           <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6 mb-6">
             <h3 className="text-lg font-semibold text-gray-900 mb-3">Travel Recommendations</h3>
             <ul className="list-disc pl-6 space-y-2 text-gray-700">
-              <li>Ghhumi provides suggestions based on cultural preferences, not safety or quality guarantees</li>
+              <li>Ghummi provides suggestions based on cultural preferences, not safety or quality guarantees</li>
               <li>You are responsible for verifying venue information, hours, and availability</li>
               <li>We do not guarantee venue quality, safety, or suitability for your specific needs</li>
               <li>Always check current local conditions, regulations, and travel advisories</li>
@@ -113,7 +113,7 @@ export default function Terms() {
           <div className="bg-red-50 border border-red-200 rounded-lg p-6 mb-6">
             <h3 className="text-lg font-semibold text-gray-900 mb-3">Service Availability</h3>
             <ul className="list-disc pl-6 space-y-2 text-gray-700">
-              <li>Ghhumi is provided "as is" without warranties of any kind</li>
+              <li>Ghummi is provided "as is" without warranties of any kind</li>
               <li>We do not guarantee uninterrupted or error-free service</li>
               <li>AI-generated recommendations may contain inaccuracies</li>
               <li>Third-party data (Google Places, venue info) may be outdated or incorrect</li>
@@ -124,7 +124,7 @@ export default function Terms() {
           
           <div className="border border-gray-300 rounded-lg p-6 mb-6">
             <p className="text-gray-700 mb-4">
-              <strong>To the maximum extent permitted by law, Ghhumi shall not be liable for:</strong>
+              <strong>To the maximum extent permitted by law, Ghummi shall not be liable for:</strong>
             </p>
             <ul className="list-disc pl-6 space-y-2 text-gray-700">
               <li>Any indirect, incidental, special, or consequential damages</li>
@@ -143,13 +143,13 @@ export default function Terms() {
           <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">Changes to Terms</h2>
           <div className="bg-gray-50 rounded-lg p-6 mb-6">
             <p className="text-gray-700">
-              We may modify these terms at any time. When we do, we will post the updated terms on this page and update the "Last updated" date. Your continued use of Ghhumi after any changes constitutes acceptance of the new terms.
+              We may modify these terms at any time. When we do, we will post the updated terms on this page and update the "Last updated" date. Your continued use of Ghummi after any changes constitutes acceptance of the new terms.
             </p>
           </div>
 
           <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">Termination</h2>
           <ul className="list-disc pl-6 space-y-2 text-gray-700 mb-6">
-            <li>You may stop using Ghhumi at any time</li>
+            <li>You may stop using Ghummi at any time</li>
             <li>We may suspend or terminate access for violations of these terms</li>
             <li>Upon termination, your right to use the service ceases immediately</li>
             <li>Provisions regarding intellectual property and liability survive termination</li>

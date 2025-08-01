@@ -123,7 +123,7 @@ export default function HowItWorksModal({ open, onOpenChange }: HowItWorksModalP
 
           {/* What Makes Us Different */}
           <div className="text-center">
-            <h3 className="text-xl font-bold text-gray-900 mb-4">What Makes G<span className="font-serif italic">h</span>humi Different</h3>
+            <h3 className="text-xl font-bold text-gray-900 mb-4">What Makes G<span className="font-serif italic">h</span>ummi Different</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="bg-white p-4 rounded-lg border border-gray-200">
                 <h4 className="font-semibold mb-2">Cultural Intelligence vs. Popularity</h4>

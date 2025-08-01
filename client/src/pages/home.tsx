@@ -37,11 +37,11 @@ export default function Home() {
             <div className="flex items-center space-x-3">
               <img 
                 src="/assets/ChatGPT Image Aug 1, 2025, 04_27_42 AM_1754047671843.png" 
-                alt="Ghhumi Logo" 
+                alt="Ghummi Logo" 
                 className="w-10 h-10 rounded-lg object-cover"
               />
               <span className="text-xl font-bold text-gray-900">
-                G<span className="font-serif italic">h</span>humi
+                G<span className="font-serif italic">h</span>ummi
               </span>
             </div>
             <div className="hidden md:flex items-center space-x-6">
@@ -79,7 +79,7 @@ export default function Home() {
                   Not Trends
                 </h1>
                 <p className="text-xl text-gray-600 mb-8">
-                  G<span className="font-serif italic">h</span>humi creates personalized itineraries using cultural intelligence. 
+                  G<span className="font-serif italic">h</span>ummi creates personalized itineraries using cultural intelligence. 
                   Discover hidden gems that match your aesthetic DNA, not tourist crowds.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -261,11 +261,11 @@ export default function Home() {
               <div className="flex items-center space-x-3 mb-4">
                 <img 
                   src="/assets/ChatGPT Image Aug 1, 2025, 04_27_42 AM_1754047671843.png" 
-                  alt="Ghhumi Logo" 
+                  alt="Ghummi Logo" 
                   className="w-8 h-8 rounded-lg object-cover"
                 />
                 <span className="text-xl font-bold">
-                  G<span className="font-serif italic">h</span>humi
+                  G<span className="font-serif italic">h</span>ummi
                 </span>
               </div>
               <p className="text-gray-400">Travel by taste, not trends. Discover places that match your unique cultural preferences.</p>
@@ -303,7 +303,7 @@ export default function Home() {
           </div>
           
           <div className="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
-            <p className="text-gray-400">&copy; 2025 Ghhumi. All rights reserved.</p>
+            <p className="text-gray-400">&copy; 2025 Ghummi. All rights reserved.</p>
             <div className="flex space-x-4 mt-4 md:mt-0">
               <a href="#" className="text-gray-400 hover:text-white transition-colors">
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">

@@ -73,15 +73,15 @@ export default function Contact() {
             </div>
             <div className="space-y-4">
               <div>
-                <h3 className="font-semibold text-gray-900 mb-1">How does Ghhumi work?</h3>
+                <h3 className="font-semibold text-gray-900 mb-1">How does Ghummi work?</h3>
                 <p className="text-sm text-gray-600">
                   We analyze your cultural preferences and use AI to match you with venues that share your aesthetic DNA.
                 </p>
               </div>
               <div>
-                <h3 className="font-semibold text-gray-900 mb-1">Is Ghhumi free to use?</h3>
+                <h3 className="font-semibold text-gray-900 mb-1">Is Ghummi free to use?</h3>
                 <p className="text-sm text-gray-600">
-                  Yes! Ghhumi is completely free to use for generating cultural travel itineraries.
+                  Yes! Ghummi is completely free to use for generating cultural travel itineraries.
                 </p>
               </div>
               <div>

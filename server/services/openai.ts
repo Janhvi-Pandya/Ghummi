@@ -20,7 +20,7 @@ export class OpenAIService {
         messages: [
           {
             role: "system",
-            content: `You are Ghhumi, an AI travel assistant that analyzes cultural preferences to create personalized travel itineraries. 
+            content: `You are Ghummi, an AI travel assistant that analyzes cultural preferences to create personalized travel itineraries. 
 
             Analyze the user's input and extract their taste profile across different cultural domains. Focus on understanding their aesthetic preferences, cultural alignment, and what they want to avoid.
 
@@ -68,7 +68,7 @@ export class OpenAIService {
         messages: [
           {
             role: "system",
-            content: `You are Ghhumi, an AI travel assistant. Create a ${days}-day personalized itinerary based on the user's taste profile and culturally aligned venues from Qloo.
+            content: `You are Ghummi, an AI travel assistant. Create a ${days}-day personalized itinerary based on the user's taste profile and culturally aligned venues from Qloo.
 
             CRITICAL: The itinerary MUST be specifically for ${destination}. Every venue, restaurant, and recommendation must actually exist in ${destination}. Do not include venues from other cities.
 
@@ -149,7 +149,7 @@ Create a ${days}-day itinerary that perfectly matches this taste profile.`
         messages: [
           {
             role: "system",
-            content: `You are Ghhumi, helping modify a personalized travel itinerary. 
+            content: `You are Ghummi, helping modify a personalized travel itinerary. 
 
             The user wants to make changes to their itinerary. Analyze their request and provide:
             1. Updated itinerary with the requested changes
