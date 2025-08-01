@@ -2,7 +2,9 @@
 
 ## Overview
 
-TailorTrip is a taste-based travel itinerary generator that creates personalized, culturally intelligent travel recommendations. The application analyzes users' cultural preferences (films, music, food, design) and uses AI to generate custom itineraries that match their aesthetic and cultural alignment rather than just popular tourist destinations.
+TailorTrip is a taste-based travel itinerary generator powered by **Qloo's Cultural AI** that creates personalized, culturally intelligent travel recommendations. The application analyzes users' cultural preferences (films, music, food, design) and uses Qloo's 3.7+ billion entity cultural knowledge graph to generate custom itineraries that match their aesthetic DNA rather than just popular tourist destinations.
+
+**Core Innovation:** Using Qloo's cultural taste graph to find venues that share aesthetic and cultural alignment with users' movie, music, and lifestyle preferences - creating truly personalized travel experiences beyond traditional tourist recommendations.
 
 ## Recent Changes
 
@@ -50,10 +52,13 @@ Preferred communication style: Simple, everyday language.
 
 ## Key Components
 
-### AI Integration Services
-- **OpenAI Service**: GPT-4o for taste profile analysis and itinerary generation
-- **Qloo Service**: Cultural taste graph API for finding aligned venues and experiences
-- **Workflow**: User input → taste analysis → cultural mapping → venue matching → itinerary assembly
+### AI Integration Services (Qloo-Powered Cultural Intelligence)
+- **Qloo Cultural AI**: Primary engine using 3.7+ billion cultural entities to map taste correlations across entertainment, dining, and lifestyle
+- **OpenAI Service**: GPT-4o for natural language processing and taste profile extraction  
+- **Google Places API**: Real venue photos and ratings for visual verification
+- **Workflow**: User input → OpenAI taste analysis → Qloo cultural mapping → Google photo enhancement → itinerary assembly
+
+**Qloo's Role**: The cultural brain that transforms movie/music preferences into venue recommendations by understanding aesthetic DNA connections (e.g., Wes Anderson films → minimalist cafes with similar visual sensibilities)
 
 ### Core Features
 - **Taste Profile Analysis**: Natural language processing of user preferences

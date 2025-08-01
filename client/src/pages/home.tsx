@@ -2,6 +2,7 @@ import { useState } from "react";
 import TasteProfileForm from "../components/taste-profile-form";
 import ProcessingState from "../components/processing-state";
 import GeneratedItinerary from "../components/generated-itinerary";
+import QlooExplanation from "../components/qloo-explanation";
 import { Compass, Play, Film, Music, Coffee, Book } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -148,6 +149,9 @@ export default function Home() {
               </div>
             </div>
           </section>
+
+          {/* Qloo Explanation */}
+          <QlooExplanation />
         </>
       )}
 
