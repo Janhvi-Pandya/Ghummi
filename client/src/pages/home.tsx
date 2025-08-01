@@ -2,7 +2,7 @@ import { useState } from "react";
 import TasteProfileForm from "../components/taste-profile-form";
 import ProcessingState from "../components/processing-state";
 import GeneratedItinerary from "../components/generated-itinerary";
-import QlooExplanation from "../components/qloo-explanation";
+import HowItWorksModal from "../components/how-it-works-modal";
 import { Compass, Play, Film, Music, Coffee, Book } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -11,6 +11,7 @@ type AppState = 'input' | 'processing' | 'itinerary';
 export default function Home() {
   const [currentState, setCurrentState] = useState<AppState>('input');
   const [currentItinerary, setCurrentItinerary] = useState<any>(null);
+  const [showHowItWorksModal, setShowHowItWorksModal] = useState(false);
 
   const handleItineraryGenerated = (itinerary: any) => {
     setCurrentItinerary(itinerary);
@@ -87,6 +88,7 @@ export default function Home() {
                     variant="outline" 
                     size="lg"
                     className="text-lg px-8 py-4 h-auto"
+                    onClick={() => setShowHowItWorksModal(true)}
                   >
                     <Play className="mr-2" size={16} />
                     See How It Works
@@ -289,6 +291,12 @@ export default function Home() {
           onBack={handleBackToInput}
         />
       )}
+
+      {/* How It Works Modal */}
+      <HowItWorksModal 
+        open={showHowItWorksModal} 
+        onOpenChange={setShowHowItWorksModal} 
+      />
 
       {/* Footer */}
       <footer className="bg-gray-900 text-white py-16">
