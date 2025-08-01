@@ -15,7 +15,8 @@ import {
   Film,
   Music,
   Coffee,
-  Book
+  Book,
+  ExternalLink
 } from "lucide-react";
 import type { GeneratedItinerary, ItineraryDay, ItinerarySection } from "@shared/schema";
 
@@ -31,6 +32,11 @@ export default function GeneratedItinerary({ itinerary, onBack }: GeneratedItine
 
   const handleItineraryUpdate = (updatedItinerary: GeneratedItinerary) => {
     setCurrentItinerary(updatedItinerary);
+  };
+
+  const openFamousPlaces = () => {
+    const cityName = currentItinerary.destination;
+    window.open(`/famous-places?city=${encodeURIComponent(cityName)}`, '_blank');
   };
 
   const getTimeIcon = (timeOfDay: string) => {
@@ -118,6 +124,14 @@ export default function GeneratedItinerary({ itinerary, onBack }: GeneratedItine
               <p className="text-gray-600">{currentItinerary.days.length} day{currentItinerary.days.length !== 1 ? 's' : ''} of culturally curated experiences • No tourist traps</p>
             </div>
             <div className="flex items-center space-x-4 mt-4 lg:mt-0">
+              <Button 
+                variant="outline" 
+                onClick={openFamousPlaces}
+                className="flex items-center space-x-2 hover:bg-blue-50 border-blue-200 text-blue-700"
+              >
+                <ExternalLink size={16} />
+                <span>Famous Places</span>
+              </Button>
               <Button variant="outline" className="flex items-center space-x-2">
                 <Download size={16} />
                 <span>Export</span>
