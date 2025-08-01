@@ -67,8 +67,12 @@ export class OpenAIService {
             - Explain WHY each venue matches the user's taste
             - Focus on cultural fit over popularity
             - Include hidden gems and local-only spots specific to ${destination}
-            - Include ${venuesPerDay} venues per day distributed across time periods
-            - Group activities by time of day: morning (9AM-12PM), afternoon (1PM-5PM), evening (7PM-11PM)
+            - CRITICAL: Include EXACTLY ${venuesPerDay} venues per day total, no more, no less
+            - Each day must have exactly ${venuesPerDay} venues distributed across time periods
+            - Example for 4 venues per day: 2 morning + 1 afternoon + 1 evening OR 1 morning + 2 afternoon + 1 evening
+            - Example for 3 venues per day: 1 morning + 1 afternoon + 1 evening
+            - Example for 2 venues per day: 1 morning + 1 afternoon OR 1 afternoon + 1 evening
+            - NEVER exceed ${venuesPerDay} venues per day, NEVER have fewer than ${venuesPerDay} venues per day
             - Be warm, intelligent, and culturally savvy in explanations
             - Use real neighborhood names from ${destination}
             - Ensure venues are geographically sensible and accessible within ${destination}
