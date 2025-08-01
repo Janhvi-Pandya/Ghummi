@@ -92,7 +92,10 @@ export default function VenueCard({ venue }: VenueCardProps) {
     return `${randomImage}&auto=format&fit=crop&w=800&h=400&q=80`;
   };
 
-  const imageUrl = venue.imageUrl || getVenueImage(venue.category, venue.name, venue.neighborhood);
+  // Image handling with proper fallbacks
+  const imageUrl = venue.imageUrl;
+  const isRealPhoto = !!venue.imageUrl;
+  const hasImage = !!imageUrl;
 
   const handleImageClick = () => {
     const searchQuery = `${venue.name} ${venue.neighborhood}`;
@@ -106,26 +109,33 @@ export default function VenueCard({ venue }: VenueCardProps) {
         className="cursor-pointer relative group"
         onClick={handleImageClick}
       >
-        <img 
-          src={imageUrl}
-          alt={`${venue.name} interior`}
-          className="w-full h-48 object-cover transition-transform group-hover:scale-105"
-          onError={(e) => {
-            // Fallback to a high-quality generic interior image
-            (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400&q=80";
-          }}
-        />
-        {/* Photo source indicator */}
-        <div className="absolute top-3 left-3">
-          <div className={`flex items-center space-x-1 px-2 py-1 rounded-full text-xs font-medium ${
-            isGooglePhoto 
-              ? 'bg-green-500/90 text-white' 
-              : 'bg-gray-500/90 text-white'
-          }`}>
-            <Camera size={12} />
-            <span>{isGooglePhoto ? 'Real Photo' : 'Stock Photo'}</span>
+        {hasImage ? (
+          <img 
+            src={imageUrl}
+            alt={`${venue.name} interior`}
+            className="w-full h-48 object-cover transition-transform group-hover:scale-105"
+          />
+        ) : (
+          <div className="w-full h-48 bg-gray-100 flex items-center justify-center transition-all group-hover:bg-gray-200">
+            <div className="text-center text-gray-500">
+              <Camera size={32} className="mx-auto mb-2 opacity-50" />
+              <p className="text-sm font-medium">Image Not Available</p>
+            </div>
           </div>
-        </div>
+        )}
+        {/* Photo source indicator */}
+        {hasImage && (
+          <div className="absolute top-3 left-3">
+            <div className={`flex items-center space-x-1 px-2 py-1 rounded-full text-xs font-medium ${
+              isGooglePhoto 
+                ? 'bg-green-500/90 text-white' 
+                : 'bg-gray-500/90 text-white'
+            }`}>
+              <Camera size={12} />
+              <span>{isGooglePhoto ? 'Real Photo' : 'Stock Photo'}</span>
+            </div>
+          </div>
+        )}
 
         {/* Rating indicator */}
         {rating && (
