@@ -52,6 +52,11 @@ export default function GeneratedItinerary({ itinerary, onBack }: GeneratedItine
     URL.revokeObjectURL(url);
   };
 
+  /**
+   * Exports itinerary as clean, functional PDF for travel use
+   * Simplified design focused on saving venue info and working Google Maps links
+   * Optimized for mobile viewing and offline reference during travel
+   */
   const exportPDF = async () => {
     const { jsPDF } = await import('jspdf');
     const doc = new jsPDF();
@@ -167,9 +172,14 @@ export default function GeneratedItinerary({ itinerary, onBack }: GeneratedItine
     doc.save(`${currentItinerary.destination}-itinerary.pdf`);
   };
 
+  /**
+   * Share functionality with Web Share API fallback to clipboard
+   * Prioritizes native mobile sharing when available for better UX
+   */
   const shareItinerary = async () => {
     const shareText = formatItineraryForShare(currentItinerary);
     
+    // Use native Web Share API if available (mobile browsers)
     if (navigator.share) {
       try {
         await navigator.share({

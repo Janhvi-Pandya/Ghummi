@@ -1,12 +1,18 @@
 import OpenAI from "openai";
 import { TasteProfile, Venue, ItineraryDay } from "@shared/schema";
 
-// the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
+// Initialize OpenAI client with GPT-4o - the newest model released May 13, 2024
+// Uses environment variable fallback pattern for different deployment scenarios
 const openai = new OpenAI({ 
   apiKey: process.env.OPENAI_API_KEY || process.env.OPENAI_API_KEY_ENV_VAR || "default_key"
 });
 
 export class OpenAIService {
+  /**
+   * Analyzes user's cultural preferences and extracts structured taste profile
+   * Uses GPT-4o to parse natural language into categorized preferences
+   * This is the first step in our 3-API cultural intelligence pipeline
+   */
   async analyzeTasteProfile(userInput: string, destination: string): Promise<TasteProfile> {
     try {
       const response = await openai.chat.completions.create({
@@ -44,6 +50,11 @@ export class OpenAIService {
     }
   }
 
+  /**
+   * Generates structured itinerary from Qloo venue recommendations
+   * Organizes venues by day, time period, and neighborhood for optimal travel flow
+   * Ensures exact venue count matching user requirements (critical for accuracy)
+   */
   async generateItinerary(
     destination: string, 
     tasteProfile: TasteProfile, 

@@ -17,6 +17,11 @@ export interface QlooVenue {
   imageUrl?: string;
 }
 
+/**
+ * Qloo Cultural Intelligence Service
+ * Interfaces with Qloo's 3.7+ billion entity knowledge graph to find venues
+ * that share cultural DNA with user's aesthetic preferences
+ */
 class QlooService {
   private baseUrl = "https://api.qloo.com/v1";
   private apiKey: string;
@@ -25,6 +30,11 @@ class QlooService {
     this.apiKey = process.env.QLOO_API_KEY || process.env.QLOO_API_KEY_ENV_VAR || "default_key";
   }
 
+  /**
+   * Core cultural matching algorithm
+   * Uses taste references to find venues with similar aesthetic DNA
+   * Falls back to curated venues if Qloo API is unavailable
+   */
   async findCulturallyAlignedVenues(
     destination: string,
     tasteReferences: string[],

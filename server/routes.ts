@@ -11,7 +11,13 @@ const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
 export async function registerRoutes(app: Express): Promise<Server> {
   
-  // Generate itinerary from user input
+  /**
+   * Main itinerary generation endpoint
+   * Implements 3-step cultural intelligence pipeline:
+   * 1. OpenAI analyzes taste profile from natural language
+   * 2. Qloo finds culturally aligned venues using 3.7B entity knowledge graph
+   * 3. Google Places enhances with real photos and ratings
+   */
   app.post("/api/itinerary/generate", async (req, res) => {
     try {
       const { userInput, destination, days: requestedDays = 3, venuesPerDay = 4 } = req.body;
@@ -20,7 +26,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "User input and destination are required" });
       }
 
-      // Validate parameters
+      // Validate and clamp parameters to supported ranges (1-7 days, 1-7 venues per day)
+      // This prevents API abuse and ensures reasonable response times
       const validDays = Math.min(Math.max(parseInt(requestedDays) || 3, 1), 7);
       const validVenuesPerDay = Math.min(Math.max(parseInt(venuesPerDay) || 4, 1), 7);
       
