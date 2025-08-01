@@ -301,31 +301,117 @@ class QlooService {
   }
 
   private getCountryFromDestination(destination: string): string {
-    const city = destination.toLowerCase();
+    const city = destination.toLowerCase().trim();
     
-    if (city.includes('tokyo') || city.includes('japan') || city.includes('osaka') || city.includes('kyoto')) {
-      return 'JP';
-    }
-    if (city.includes('paris') || city.includes('france') || city.includes('lyon') || city.includes('marseille')) {
-      return 'FR';
-    }
-    if (city.includes('london') || city.includes('england') || city.includes('uk') || city.includes('manchester') || city.includes('birmingham')) {
-      return 'GB';
-    }
-    if (city.includes('new york') || city.includes('nyc') || city.includes('los angeles') || city.includes('chicago') || city.includes('usa') || city.includes('america')) {
-      return 'US';
-    }
-    if (city.includes('berlin') || city.includes('munich') || city.includes('germany') || city.includes('hamburg')) {
-      return 'DE';
-    }
-    if (city.includes('rome') || city.includes('milan') || city.includes('italy') || city.includes('florence')) {
-      return 'IT';
-    }
-    if (city.includes('barcelona') || city.includes('madrid') || city.includes('spain') || city.includes('seville')) {
-      return 'ES';
+    // Major cities and variations - comprehensive global coverage
+    const cityCountryMap: Record<string, string> = {
+      // Japan
+      'tokyo': 'JP', 'kyoto': 'JP', 'osaka': 'JP', 'hiroshima': 'JP', 'yokohama': 'JP', 'nagoya': 'JP', 'sapporo': 'JP', 'fukuoka': 'JP', 'kobe': 'JP', 'kawasaki': 'JP',
+      'tokio': 'JP', 'kyôto': 'JP', 'ôsaka': 'JP', 'japan': 'JP', 'nihon': 'JP', 'nippon': 'JP',
+      
+      // France
+      'paris': 'FR', 'marseille': 'FR', 'lyon': 'FR', 'toulouse': 'FR', 'nice': 'FR', 'nantes': 'FR', 'strasbourg': 'FR', 'montpellier': 'FR', 'bordeaux': 'FR', 'lille': 'FR',
+      'marseilles': 'FR', 'lyons': 'FR', 'france': 'FR', 'frança': 'FR',
+      
+      // United Kingdom
+      'london': 'GB', 'birmingham': 'GB', 'manchester': 'GB', 'glasgow': 'GB', 'liverpool': 'GB', 'leeds': 'GB', 'sheffield': 'GB', 'edinburgh': 'GB', 'bristol': 'GB', 'cardiff': 'GB',
+      'england': 'GB', 'scotland': 'GB', 'wales': 'GB', 'uk': 'GB', 'britain': 'GB', 'great britain': 'GB', 'united kingdom': 'GB',
+      
+      // United States
+      'new york': 'US', 'nyc': 'US', 'los angeles': 'US', 'chicago': 'US', 'houston': 'US', 'phoenix': 'US', 'philadelphia': 'US', 'san antonio': 'US', 'san diego': 'US', 'dallas': 'US',
+      'miami': 'US', 'atlanta': 'US', 'boston': 'US', 'seattle': 'US', 'denver': 'US', 'washington': 'US', 'las vegas': 'US', 'detroit': 'US', 'minneapolis': 'US', 'tampa': 'US',
+      'usa': 'US', 'america': 'US', 'united states': 'US', 'états-unis': 'US',
+      
+      // Germany
+      'berlin': 'DE', 'hamburg': 'DE', 'munich': 'DE', 'cologne': 'DE', 'frankfurt': 'DE', 'stuttgart': 'DE', 'düsseldorf': 'DE', 'dortmund': 'DE', 'essen': 'DE', 'leipzig': 'DE',
+      'münchen': 'DE', 'köln': 'DE', 'dusseldorf': 'DE', 'germany': 'DE', 'deutschland': 'DE', 'allemagne': 'DE',
+      
+      // Italy
+      'rome': 'IT', 'milan': 'IT', 'naples': 'IT', 'turin': 'IT', 'palermo': 'IT', 'genoa': 'IT', 'bologna': 'IT', 'florence': 'IT', 'bari': 'IT', 'catania': 'IT',
+      'roma': 'IT', 'milano': 'IT', 'napoli': 'IT', 'torino': 'IT', 'firenze': 'IT', 'venezia': 'IT', 'venice': 'IT', 'italy': 'IT', 'italia': 'IT', 'italie': 'IT',
+      
+      // Spain
+      'madrid': 'ES', 'barcelona': 'ES', 'valencia': 'ES', 'seville': 'ES', 'zaragoza': 'ES', 'málaga': 'ES', 'murcia': 'ES', 'palma': 'ES', 'las palmas': 'ES', 'bilbao': 'ES',
+      'sevilla': 'ES', 'malaga': 'ES', 'spain': 'ES', 'españa': 'ES', 'espagne': 'ES',
+      
+      // Netherlands
+      'amsterdam': 'NL', 'rotterdam': 'NL', 'the hague': 'NL', 'utrecht': 'NL', 'eindhoven': 'NL', 'tilburg': 'NL', 'groningen': 'NL', 'almere': 'NL', 'breda': 'NL', 'nijmegen': 'NL',
+      'den haag': 'NL', 'netherlands': 'NL', 'holland': 'NL', 'pays-bas': 'NL',
+      
+      // Canada
+      'toronto': 'CA', 'montreal': 'CA', 'vancouver': 'CA', 'calgary': 'CA', 'edmonton': 'CA', 'ottawa': 'CA', 'winnipeg': 'CA', 'quebec': 'CA', 'hamilton': 'CA', 'kitchener': 'CA',
+      'montréal': 'CA', 'québec': 'CA', 'canada': 'CA', 'kanada': 'CA',
+      
+      // Australia
+      'sydney': 'AU', 'melbourne': 'AU', 'brisbane': 'AU', 'perth': 'AU', 'adelaide': 'AU', 'gold coast': 'AU', 'newcastle': 'AU', 'canberra': 'AU', 'sunshine coast': 'AU', 'wollongong': 'AU',
+      'australia': 'AU', 'australie': 'AU',
+      
+      // Brazil
+      'são paulo': 'BR', 'rio de janeiro': 'BR', 'brasília': 'BR', 'salvador': 'BR', 'fortaleza': 'BR', 'belo horizonte': 'BR', 'manaus': 'BR', 'curitiba': 'BR', 'recife': 'BR', 'porto alegre': 'BR',
+      'sao paulo': 'BR', 'rio': 'BR', 'brasilia': 'BR', 'brazil': 'BR', 'brasil': 'BR', 'brésil': 'BR',
+      
+      // India
+      'mumbai': 'IN', 'delhi': 'IN', 'bangalore': 'IN', 'hyderabad': 'IN', 'ahmedabad': 'IN', 'chennai': 'IN', 'kolkata': 'IN', 'surat': 'IN', 'pune': 'IN', 'jaipur': 'IN',
+      'bombay': 'IN', 'bengaluru': 'IN', 'calcutta': 'IN', 'new delhi': 'IN', 'india': 'IN', 'inde': 'IN',
+      
+      // China
+      'beijing': 'CN', 'shanghai': 'CN', 'guangzhou': 'CN', 'shenzhen': 'CN', 'tianjin': 'CN', 'wuhan': 'CN', 'dongguan': 'CN', 'chengdu': 'CN', 'nanjing': 'CN', 'foshan': 'CN',
+      'peking': 'CN', 'canton': 'CN', 'china': 'CN', 'chine': 'CN',
+      
+      // South Korea
+      'seoul': 'KR', 'busan': 'KR', 'incheon': 'KR', 'daegu': 'KR', 'daejeon': 'KR', 'gwangju': 'KR', 'suwon': 'KR', 'ulsan': 'KR', 'changwon': 'KR', 'goyang': 'KR',
+      'south korea': 'KR', 'korea': 'KR', 'corée': 'KR',
+      
+      // Mexico
+      'mexico city': 'MX', 'guadalajara': 'MX', 'monterrey': 'MX', 'puebla': 'MX', 'tijuana': 'MX', 'león': 'MX', 'juárez': 'MX', 'zapopan': 'MX', 'nezahualcóyotl': 'MX', 'chihuahua': 'MX',
+      'ciudad de méxico': 'MX', 'cdmx': 'MX', 'mexico': 'MX', 'méxico': 'MX', 'mexique': 'MX',
+      
+      // Russia
+      'moscow': 'RU', 'saint petersburg': 'RU', 'novosibirsk': 'RU', 'yekaterinburg': 'RU', 'nizhny novgorod': 'RU', 'kazan': 'RU', 'chelyabinsk': 'RU', 'omsk': 'RU', 'samara': 'RU', 'rostov-on-don': 'RU',
+      'moskva': 'RU', 'st petersburg': 'RU', 'petersburg': 'RU', 'russia': 'RU', 'russie': 'RU',
+      
+      // Argentina
+      'buenos aires': 'AR', 'córdoba': 'AR', 'rosario': 'AR', 'mendoza': 'AR', 'tucumán': 'AR', 'la plata': 'AR', 'mar del plata': 'AR', 'salta': 'AR', 'santa fe': 'AR', 'san juan': 'AR',
+      'cordoba': 'AR', 'tucuman': 'AR', 'argentina': 'AR', 'argentine': 'AR',
+      
+      // Thailand
+      'bangkok': 'TH', 'chiang mai': 'TH', 'phuket': 'TH', 'pattaya': 'TH', 'chiang rai': 'TH', 'hua hin': 'TH', 'krabi': 'TH', 'koh samui': 'TH', 'ayutthaya': 'TH', 'sukhothai': 'TH',
+      'thailand': 'TH', 'siam': 'TH', 'thaïlande': 'TH',
+      
+      // Singapore
+      'singapore': 'SG', 'singapour': 'SG',
+      
+      // More countries and variations
+      'istanbul': 'TR', 'ankara': 'TR', 'izmir': 'TR', 'turkey': 'TR', 'türkiye': 'TR', 'turquie': 'TR',
+      'cairo': 'EG', 'alexandria': 'EG', 'egypt': 'EG', 'égypte': 'EG',
+      'tel aviv': 'IL', 'jerusalem': 'IL', 'haifa': 'IL', 'israel': 'IL', 'israël': 'IL',
+      'dubai': 'AE', 'abu dhabi': 'AE', 'uae': 'AE', 'emirates': 'AE',
+      'riyadh': 'SA', 'jeddah': 'SA', 'mecca': 'SA', 'saudi arabia': 'SA',
+      'stockholm': 'SE', 'gothenburg': 'SE', 'malmö': 'SE', 'sweden': 'SE', 'suède': 'SE',
+      'oslo': 'NO', 'bergen': 'NO', 'trondheim': 'NO', 'norway': 'NO', 'norvège': 'NO',
+      'helsinki': 'FI', 'tampere': 'FI', 'turku': 'FI', 'finland': 'FI', 'finlande': 'FI',
+      'copenhagen': 'DK', 'aarhus': 'DK', 'odense': 'DK', 'denmark': 'DK', 'danemark': 'DK',
+      'zurich': 'CH', 'geneva': 'CH', 'basel': 'CH', 'bern': 'CH', 'switzerland': 'CH', 'suisse': 'CH',
+      'vienna': 'AT', 'graz': 'AT', 'linz': 'AT', 'salzburg': 'AT', 'austria': 'AT', 'autriche': 'AT',
+      'brussels': 'BE', 'antwerp': 'BE', 'ghent': 'BE', 'bruges': 'BE', 'belgium': 'BE', 'belgique': 'BE',
+      'prague': 'CZ', 'brno': 'CZ', 'ostrava': 'CZ', 'czech republic': 'CZ', 'tchéquie': 'CZ',
+      'warsaw': 'PL', 'krakow': 'PL', 'gdansk': 'PL', 'wroclaw': 'PL', 'poland': 'PL', 'pologne': 'PL',
+      'budapest': 'HU', 'debrecen': 'HU', 'szeged': 'HU', 'hungary': 'HU', 'hongrie': 'HU',
+      'bucharest': 'RO', 'cluj-napoca': 'RO', 'timisoara': 'RO', 'romania': 'RO', 'roumanie': 'RO',
+      'athens': 'GR', 'thessaloniki': 'GR', 'patras': 'GR', 'greece': 'GR', 'grèce': 'GR',
+      'lisbon': 'PT', 'porto': 'PT', 'braga': 'PT', 'portugal': 'PT',
+      'dublin': 'IE', 'cork': 'IE', 'galway': 'IE', 'ireland': 'IE', 'irlande': 'IE'
+    };
+    
+    // Check for exact matches and partial matches
+    for (const [cityName, countryCode] of Object.entries(cityCountryMap)) {
+      if (city.includes(cityName)) {
+        return countryCode;
+      }
     }
     
-    return ''; // Let API determine country if not recognized
+    // Default fallback - let API determine
+    return '';
   }
 
   async getSimilarVenues(venueId: string, count: number = 5): Promise<QlooVenue[]> {

@@ -147,10 +147,13 @@ class GooglePlacesService {
     isGooglePhoto: boolean;
     rating?: number;
   }> {
-    // Try Google Places first
+    // Try Google Places first with normalized search terms
     if (this.apiKey) {
       try {
-        const placeId = await this.searchPlace(venueName, location);
+        const normalizedVenueName = this.normalizeVenueName(venueName);
+        const normalizedLocation = this.normalizeLocation(location);
+        
+        const placeId = await this.searchPlace(normalizedVenueName, normalizedLocation);
         if (placeId) {
           const details = await this.getPlaceDetails(placeId);
           if (details?.photos && details.photos.length > 0) {
@@ -182,6 +185,57 @@ class GooglePlacesService {
       photoUrl: fallbackImage,
       isGooglePhoto: false
     };
+  }
+
+  /**
+   * Normalize venue names for better search accuracy
+   */
+  private normalizeVenueName(venueName: string): string {
+    return venueName
+      .replace(/[^\w\s&'-]/g, '') // Remove special characters except common ones
+      .replace(/\s+/g, ' ') // Normalize spaces
+      .trim();
+  }
+
+  /**
+   * Normalize location names and handle common variations
+   */
+  private normalizeLocation(location: string): string {
+    const locationMap: Record<string, string> = {
+      // Common abbreviations and variations
+      'nyc': 'New York',
+      'la': 'Los Angeles',
+      'sf': 'San Francisco',
+      'philly': 'Philadelphia',
+      'chi': 'Chicago',
+      'vegas': 'Las Vegas',
+      'dc': 'Washington DC',
+      
+      // International variations
+      'tokio': 'Tokyo',
+      'peking': 'Beijing',
+      'bombay': 'Mumbai',
+      'calcutta': 'Kolkata',
+      'leningrad': 'Saint Petersburg',
+      'constantinople': 'Istanbul',
+      
+      // Common misspellings
+      'berling': 'Berlin',
+      'londn': 'London',
+      'parise': 'Paris',
+      'tokoyo': 'Tokyo',
+      'moskow': 'Moscow',
+      'instanbul': 'Istanbul',
+      'barcelone': 'Barcelona',
+      'muenchen': 'Munich',
+      'koeln': 'Cologne',
+      'venezia': 'Venice',
+      'firenze': 'Florence',
+      'moskva': 'Moscow'
+    };
+
+    const normalized = location.toLowerCase().trim();
+    return locationMap[normalized] || location;
   }
 
   /**
