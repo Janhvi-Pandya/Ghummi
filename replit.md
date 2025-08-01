@@ -53,6 +53,8 @@ Ghummi is a taste-based travel itinerary generator powered by **Qloo's Cultural 
 - ✅ Improved AI prompting for precise venue distribution across time periods
 - ✅ Added meaningful code comments following software development best practices
 - ✅ Rebranded from "Ghhumi" to "Ghummi" throughout entire codebase
+- ✅ Fixed all external links and share URLs to use consistent "ghummi" branding
+- ✅ Updated all legal documents, navigation, and footer references to "Ghummi"
 
 ## User Preferences
 

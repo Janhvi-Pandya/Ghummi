@@ -12,11 +12,11 @@ export default function About() {
             <div className="flex items-center space-x-3">
               <img 
                 src="/assets/ChatGPT Image Aug 1, 2025, 04_27_42 AM_1754047671843.png" 
-                alt="Ghhumi Logo" 
+                alt="Ghummi Logo" 
                 className="w-10 h-10 rounded-lg object-cover"
               />
               <span className="text-xl font-bold text-gray-900">
-                G<span className="font-serif italic">h</span>humi
+                G<span className="font-serif italic">h</span>ummi
               </span>
             </div>
             <Link href="/">
@@ -32,7 +32,7 @@ export default function About() {
       {/* Main Content */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">About Ghhumi</h1>
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">About Ghummi</h1>
           <p className="text-xl text-gray-600">
             Your AI-powered cultural travel companion that creates personalized itineraries based on your unique taste profile
           </p>
@@ -45,7 +45,7 @@ export default function About() {
               <h2 className="text-2xl font-bold text-gray-900 ml-3">Our Mission</h2>
             </div>
             <p className="text-gray-700 leading-relaxed">
-              We believe travel should be deeply personal and culturally meaningful. Ghhumi uses advanced AI to understand your aesthetic preferences and cultural tastes, creating itineraries that feel authentically "you" rather than generic tourist recommendations.
+              We believe travel should be deeply personal and culturally meaningful. Ghummi uses advanced AI to understand your aesthetic preferences and cultural tastes, creating itineraries that feel authentically "you" rather than generic tourist recommendations.
             </p>
           </div>
 
@@ -96,10 +96,10 @@ export default function About() {
             <h2 className="text-2xl font-bold text-gray-900 ml-3">Built with Love</h2>
           </div>
           <p className="text-gray-700 leading-relaxed mb-6">
-            Ghhumi was created to transform how we discover and experience new places. We believe that the best travel experiences happen when you find places that truly resonate with who you are, not just what's trending or most popular.
+            Ghummi was created to transform how we discover and experience new places. We believe that the best travel experiences happen when you find places that truly resonate with who you are, not just what's trending or most popular.
           </p>
           <p className="text-gray-600 text-sm">
-            Whether you're a minimalist design enthusiast, indie film lover, or coffee culture explorer, Ghhumi helps you find your tribe of places around the world.
+            Whether you're a minimalist design enthusiast, indie film lover, or coffee culture explorer, Ghummi helps you find your tribe of places around the world.
           </p>
         </div>
       </div>

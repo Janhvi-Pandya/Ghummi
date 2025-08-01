@@ -164,14 +164,14 @@ export default function Terms() {
               <strong>Email:</strong> <a href="mailto:pandyajanhvi00@gmail.com" className="text-indigo-600 hover:text-indigo-800">pandyajanhvi00@gmail.com</a>
             </p>
             <p className="text-gray-700 mt-2">
-              <strong>Subject Line:</strong> Terms of Service Question - Ghhumi
+              <strong>Subject Line:</strong> Terms of Service Question - Ghummi
             </p>
           </div>
 
           <div className="bg-green-50 rounded-lg p-6 mt-8">
             <h3 className="text-lg font-semibold text-gray-900 mb-3">Thank You</h3>
             <p className="text-gray-700">
-              Thank you for using Ghhumi! We're excited to help you discover culturally aligned places around the world. Safe travels!
+              Thank you for using Ghummi! We're excited to help you discover culturally aligned places around the world. Safe travels!
             </p>
           </div>
         </div>

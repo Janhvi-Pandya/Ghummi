@@ -12,11 +12,11 @@ export default function Privacy() {
             <div className="flex items-center space-x-3">
               <img 
                 src="/assets/ChatGPT Image Aug 1, 2025, 04_27_42 AM_1754047671843.png" 
-                alt="Ghhumi Logo" 
+                alt="Ghummi Logo" 
                 className="w-10 h-10 rounded-lg object-cover"
               />
               <span className="text-xl font-bold text-gray-900">
-                G<span className="font-serif italic">h</span>humi
+                G<span className="font-serif italic">h</span>ummi
               </span>
             </div>
             <Link href="/">
@@ -46,7 +46,7 @@ export default function Privacy() {
               <h2 className="text-xl font-bold text-gray-900 ml-3 m-0">Our Commitment</h2>
             </div>
             <p className="text-gray-700 m-0">
-              Ghhumi is committed to protecting your privacy and being transparent about how we collect, use, and protect your personal information.
+              Ghummi is committed to protecting your privacy and being transparent about how we collect, use, and protect your personal information.
             </p>
           </div>
 
@@ -122,7 +122,7 @@ export default function Privacy() {
           <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6 mb-6">
             <h3 className="text-lg font-semibold text-gray-900 mb-3">We DO NOT sell your personal data</h3>
             <p className="text-gray-700">
-              Ghhumi never sells, rents, or trades your personal information to third parties for marketing purposes.
+              Ghummi never sells, rents, or trades your personal information to third parties for marketing purposes.
             </p>
           </div>
 
@@ -164,7 +164,7 @@ export default function Privacy() {
               <strong>Email:</strong> <a href="mailto:pandyajanhvi00@gmail.com" className="text-indigo-600 hover:text-indigo-800">pandyajanhvi00@gmail.com</a>
             </p>
             <p className="text-gray-700 mt-2">
-              <strong>Subject Line:</strong> Privacy Policy Question - Ghhumi
+              <strong>Subject Line:</strong> Privacy Policy Question - Ghummi
             </p>
           </div>
 

@@ -12,11 +12,11 @@ export default function Contact() {
             <div className="flex items-center space-x-3">
               <img 
                 src="/assets/ChatGPT Image Aug 1, 2025, 04_27_42 AM_1754047671843.png" 
-                alt="Ghhumi Logo" 
+                alt="Ghummi Logo" 
                 className="w-10 h-10 rounded-lg object-cover"
               />
               <span className="text-xl font-bold text-gray-900">
-                G<span className="font-serif italic">h</span>humi
+                G<span className="font-serif italic">h</span>ummi
               </span>
             </div>
             <Link href="/">
@@ -34,7 +34,7 @@ export default function Contact() {
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">Help & Contact</h1>
           <p className="text-xl text-gray-600">
-            Need help with Ghhumi? We're here to assist you with your cultural travel planning
+            Need help with Ghummi? We're here to assist you with your cultural travel planning
           </p>
         </div>
 
@@ -142,7 +142,7 @@ export default function Contact() {
         <div className="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-lg p-8 text-center">
           <h2 className="text-2xl font-bold text-gray-900 mb-4">We Love to Hear From You</h2>
           <p className="text-gray-700 leading-relaxed mb-6">
-            Ghhumi is constantly evolving based on user feedback. Whether you have a question, suggestion, or just want to share your amazing travel discoveries, we'd love to hear from you!
+            Ghummi is constantly evolving based on user feedback. Whether you have a question, suggestion, or just want to share your amazing travel discoveries, we'd love to hear from you!
           </p>
           <Button 
             className="bg-primary hover:bg-primary/90"

@@ -53,7 +53,7 @@ export default function FamousPlaces() {
           <div className="flex items-center mb-8">
             <Button variant="ghost" onClick={handleGoBack} className="mr-4">
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to TailorTrip
+              Back to Ghummi
             </Button>
           </div>
           <div className="text-center py-20">
@@ -73,7 +73,7 @@ export default function FamousPlaces() {
           <div className="flex items-center mb-8">
             <Button variant="ghost" onClick={handleGoBack} className="mr-4">
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Ghhumi
+              Back to Ghummi
             </Button>
           </div>
           <div className="text-center py-20">
@@ -101,7 +101,7 @@ export default function FamousPlaces() {
           <div className="flex items-center">
             <Button variant="ghost" onClick={handleGoBack} className="mr-4">
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to TailorTrip
+              Back to Ghummi
             </Button>
             <div>
               <h1 className="text-4xl font-bold text-gray-900 dark:text-white">
