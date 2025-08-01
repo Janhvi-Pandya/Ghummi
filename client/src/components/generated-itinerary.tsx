@@ -115,7 +115,7 @@ export default function GeneratedItinerary({ itinerary, onBack }: GeneratedItine
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-8">
             <div>
               <h2 className="text-3xl font-bold text-gray-900 mb-2">Your {currentItinerary.destination} Itinerary</h2>
-              <p className="text-gray-600">3 days of culturally curated experiences • No tourist traps</p>
+              <p className="text-gray-600">{currentItinerary.days.length} day{currentItinerary.days.length !== 1 ? 's' : ''} of culturally curated experiences • No tourist traps</p>
             </div>
             <div className="flex items-center space-x-4 mt-4 lg:mt-0">
               <Button variant="outline" className="flex items-center space-x-2">
@@ -131,18 +131,18 @@ export default function GeneratedItinerary({ itinerary, onBack }: GeneratedItine
 
           {/* Days Navigation */}
           <div className="flex space-x-1 mb-8 bg-gray-100 p-1 rounded-xl w-fit">
-            {[1, 2, 3].map((dayNum) => (
+            {currentItinerary.days.map((day) => (
               <Button
-                key={dayNum}
-                variant={activeDay === dayNum ? "default" : "ghost"}
+                key={day.day}
+                variant={activeDay === day.day ? "default" : "ghost"}
                 className={`px-6 py-2 rounded-lg ${
-                  activeDay === dayNum
+                  activeDay === day.day
                     ? "bg-white text-primary shadow-sm"
                     : "text-gray-600 hover:text-gray-900"
                 }`}
-                onClick={() => setActiveDay(dayNum)}
+                onClick={() => setActiveDay(day.day)}
               >
-                Day {dayNum}
+                Day {day.day}
               </Button>
             ))}
           </div>
