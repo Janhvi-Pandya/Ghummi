@@ -65,6 +65,34 @@ export default function FamousPlaces() {
     );
   }
 
+  // Check if it's a "Coming Soon" response
+  if (famousPlaces && famousPlaces.message === "Coming Soon") {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 p-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex items-center mb-8">
+            <Button variant="ghost" onClick={handleGoBack} className="mr-4">
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back to Ghhumi
+            </Button>
+          </div>
+          <div className="text-center py-20">
+            <div className="mb-8">
+              <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
+                Famous Places in {cityName}
+              </h1>
+              <div className="text-6xl mb-6">🚧</div>
+              <h2 className="text-3xl font-semibold text-primary mb-4">Coming Soon!</h2>
+              <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+                {famousPlaces.description}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 p-6">
       <div className="max-w-6xl mx-auto">

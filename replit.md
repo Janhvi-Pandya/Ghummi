@@ -8,7 +8,7 @@ Ghhumi is a taste-based travel itinerary generator powered by **Qloo's Cultural 
 
 ## Recent Changes
 
-**January 30, 2025**
+**August 1, 2025**
 - ✅ Enhanced venue cards with high-quality images from Unsplash
 - ✅ Added category-specific image collections (cafes, bookstores, galleries, etc.)
 - ✅ Implemented intelligent image fallbacks and error handling
@@ -35,6 +35,10 @@ Ghhumi is a taste-based travel itinerary generator powered by **Qloo's Cultural 
 - ✅ Created comprehensive Examples section with real use cases
 - ✅ Added "Wes Anderson Enthusiast" and "Indie Culture Explorer" example personas
 - ✅ Streamlined navigation with modal-based "How it Works" popup
+- ✅ Updated venue cards to show "Image Not Available" instead of stock photos
+- ✅ Removed slow modify itinerary feature (100+ second response times)
+- ✅ Replaced Famous Places with "Coming Soon" message due to API complexity
+- ✅ Fixed all syntax errors and restored full app functionality
 
 ## User Preferences
 

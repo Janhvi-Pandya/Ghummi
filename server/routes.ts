@@ -298,100 +298,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Famous places endpoint
+  // Famous places endpoint - Coming Soon
   app.get('/api/famous-places', async (req, res) => {
-    try {
-      const city = req.query.city as string;
-      if (!city) {
-        return res.status(400).json({ error: 'City parameter is required' });
-      }
-
-      console.log(`[Famous Places] Getting famous places for: ${city}`);
-
-      // Use OpenAI to get famous places information
-      
-      const prompt = `You are a travel expert. List the top 8-10 most famous and iconic places to visit in ${city}. 
-
-For each place, provide:
-1. Name of the place
-2. Brief description (1-2 sentences)
-3. Category (Monument, Museum, Landmark, Park, Religious, Architecture, Cultural, Entertainment)
-4. Address (if known)
-5. Typical opening hours (if applicable)
-
-Format your response as a JSON array with this structure:
-[
-  {
-    "name": "Place Name",
-    "description": "Brief description of the place and why it's famous",
-    "category": "Monument/Museum/Landmark/etc",
-    "address": "Street address if known",
-    "openingHours": "Opening hours if applicable"
-  }
-]
-
-Focus on the most iconic, must-see attractions that tourists should not miss. Include a mix of historical sites, cultural landmarks, and popular attractions.`;
-
-      const completion = await openai.chat.completions.create({
-        model: "gpt-4o",
-        messages: [{ role: "user", content: prompt }],
-        response_format: { type: "json_object" },
-      });
-
-      const famousPlaces = completion.choices[0].message.content;
-      
-      // Parse the response to extract the places array
-      let places: any[] = [];
-      try {
-        // Try to parse as JSON first
-        const responseData = JSON.parse(famousPlaces);
-        places = responseData.places || responseData;
-      } catch {
-        // If not JSON, try to extract JSON from the response
-        const jsonMatch = famousPlaces.match(/\[[\s\S]*\]/);
-        if (jsonMatch) {
-          places = JSON.parse(jsonMatch[0]);
-        } else {
-          // Fallback: create places from text response
-          const lines = famousPlaces.split('\n').filter((line: string) => line.trim());
-          places = lines.slice(0, 8).map((line: string, index: number) => ({
-            name: line.replace(/^\d+\.\s*/, '').trim(),
-            description: `Famous landmark in ${city}`,
-            category: 'Landmark',
-            address: '',
-            openingHours: ''
-          }));
-        }
-      }
-
-      // Get photos for each place using Google Places
-      const placesWithPhotos = await Promise.all(places.map(async (place) => {
-        try {
-          const photoData = await googlePlacesService.getVenuePhoto(place.name, place.category, city);
-          return {
-            ...place,
-            photoUrl: photoData?.photoUrl || null,
-            isGooglePhoto: photoData?.isGooglePhoto || false,
-            rating: photoData?.rating
-          };
-        } catch (error) {
-          console.log(`[Famous Places] No photo found for ${place.name}`);
-          return {
-            ...place,
-            photoUrl: null,
-            isGooglePhoto: false,
-            rating: null
-          };
-        }
-      }));
-
-      console.log(`[Famous Places] Found ${placesWithPhotos.length} famous places for ${city}`);
-      res.json(placesWithPhotos);
-
-    } catch (error) {
-      console.error('[Famous Places] Error:', error);
-      res.status(500).json({ error: 'Failed to get famous places' });
-    }
+    res.json({
+      message: "Coming Soon",
+      description: "Famous places discovery feature is being enhanced and will be available soon!"
+    });
   });
 
   // Get venue photos endpoint
