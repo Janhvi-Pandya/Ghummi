@@ -1,4 +1,4 @@
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 
 interface HowItWorksModalProps {
@@ -14,15 +14,12 @@ export default function HowItWorksModal({ open, onOpenChange }: HowItWorksModalP
           <DialogTitle className="text-2xl font-bold text-center mb-4">
             How TailorTrip Works
           </DialogTitle>
+          <DialogDescription className="text-center text-gray-600">
+            Our three-API system creates truly personalized travel experiences by analyzing your taste and finding culturally aligned venues worldwide.
+          </DialogDescription>
         </DialogHeader>
         
         <div className="space-y-8">
-          {/* Overview */}
-          <div className="text-center">
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Our three-API system creates truly personalized travel experiences by analyzing your taste and finding culturally aligned venues worldwide.
-            </p>
-          </div>
           
           {/* Step-by-step Process */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">

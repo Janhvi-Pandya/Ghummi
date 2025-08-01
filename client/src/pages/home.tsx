@@ -40,16 +40,12 @@ export default function Home() {
               <span className="text-xl font-bold text-gray-900">TailorTrip</span>
             </div>
             <div className="hidden md:flex items-center space-x-6">
-              <a 
-                href="#how-it-works" 
+              <button 
                 className="text-gray-600 hover:text-primary transition-colors cursor-pointer"
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' });
-                }}
+                onClick={() => setShowHowItWorksModal(true)}
               >
                 How it works
-              </a>
+              </button>
               <a href="#" className="text-gray-600 hover:text-primary transition-colors">Examples</a>
               <Button 
                 className="bg-primary hover:bg-primary/90"
@@ -122,162 +118,7 @@ export default function Home() {
             />
           </div>
 
-          {/* How It Works - Comprehensive API Flow */}
-          <section id="how-it-works" className="py-20 bg-gray-50">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="text-center mb-16">
-                <h2 className="text-3xl font-bold text-gray-900 mb-4">How TailorTrip Works</h2>
-                <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                  Our three-API system creates truly personalized travel experiences by analyzing your taste and finding culturally aligned venues worldwide.
-                </p>
-              </div>
-              
-              {/* Step-by-step Process */}
-              <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 mb-16">
-                <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 text-center">
-                  <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-6 mx-auto">
-                    <span className="text-2xl font-bold text-blue-600">1</span>
-                  </div>
-                  <h3 className="text-xl font-semibold mb-4">Share Your Taste</h3>
-                  <p className="text-gray-600">
-                    Tell us about your favorite movies, music, books, and design styles in natural language. No forms or checkboxes.
-                  </p>
-                </div>
-                
-                <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 text-center">
-                  <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-6 mx-auto">
-                    <span className="text-2xl font-bold text-purple-600">2</span>
-                  </div>
-                  <h3 className="text-xl font-semibold mb-4">AI Analysis</h3>
-                  <p className="text-gray-600">
-                    <strong>OpenAI GPT-4o</strong> analyzes your preferences to extract your unique cultural DNA and aesthetic themes.
-                  </p>
-                </div>
-                
-                <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 text-center">
-                  <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-6 mx-auto">
-                    <span className="text-2xl font-bold text-green-600">3</span>
-                  </div>
-                  <h3 className="text-xl font-semibold mb-4">Cultural Matching</h3>
-                  <p className="text-gray-600">
-                    <strong>Qloo's Cultural AI</strong> uses 3.7+ billion cultural entities to find venues that share your aesthetic DNA.
-                  </p>
-                </div>
-                
-                <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 text-center">
-                  <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mb-6 mx-auto">
-                    <span className="text-2xl font-bold text-orange-600">4</span>
-                  </div>
-                  <h3 className="text-xl font-semibold mb-4">Real Photos & Info</h3>
-                  <p className="text-gray-600">
-                    <strong>Google Places API</strong> adds authentic photos, ratings, and details to complete your personalized itinerary.
-                  </p>
-                </div>
-              </div>
 
-              {/* Detailed API Technology Breakdown */}
-              <div className="bg-white rounded-2xl p-10 shadow-sm border border-gray-100 mb-16">
-                <h3 className="text-2xl font-bold text-gray-900 mb-8 text-center">The Technology Behind Your Perfect Trip</h3>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-                  <div>
-                    <div className="flex items-center mb-6">
-                      <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
-                        <span className="text-blue-600 font-bold text-lg">AI</span>
-                      </div>
-                      <div>
-                        <h4 className="text-lg font-semibold">OpenAI GPT-4o</h4>
-                        <p className="text-sm text-gray-500">Natural Language Processing</p>
-                      </div>
-                    </div>
-                    <p className="text-gray-600 mb-4">The newest OpenAI model processes your taste description and extracts cultural themes with advanced understanding.</p>
-                    <ul className="text-sm text-gray-500 space-y-2">
-                      <li className="flex items-start">
-                        <span className="text-blue-500 mr-2">•</span>
-                        Analyzes movies, music, books, design preferences
-                      </li>
-                      <li className="flex items-start">
-                        <span className="text-blue-500 mr-2">•</span>
-                        Extracts aesthetic and cultural themes
-                      </li>
-                      <li className="flex items-start">
-                        <span className="text-blue-500 mr-2">•</span>
-                        Creates detailed taste profiles for matching
-                      </li>
-                    </ul>
-                  </div>
-                  
-                  <div>
-                    <div className="flex items-center mb-6">
-                      <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
-                        <span className="text-purple-600 font-bold text-lg">Q</span>
-                      </div>
-                      <div>
-                        <h4 className="text-lg font-semibold">Qloo Cultural AI</h4>
-                        <p className="text-sm text-gray-500">Cultural Intelligence Engine</p>
-                      </div>
-                    </div>
-                    <p className="text-gray-600 mb-4">The world's largest cultural taste graph with 3.7+ billion entity connections across entertainment, food, and lifestyle.</p>
-                    <ul className="text-sm text-gray-500 space-y-2">
-                      <li className="flex items-start">
-                        <span className="text-purple-500 mr-2">•</span>
-                        Cross-domain taste correlations and insights
-                      </li>
-                      <li className="flex items-start">
-                        <span className="text-purple-500 mr-2">•</span>
-                        Venue cultural alignment scoring system
-                      </li>
-                      <li className="flex items-start">
-                        <span className="text-purple-500 mr-2">•</span>
-                        Hidden gem discovery beyond tourist attractions
-                      </li>
-                    </ul>
-                  </div>
-                  
-                  <div>
-                    <div className="flex items-center mb-6">
-                      <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
-                        <span className="text-green-600 font-bold text-lg">G</span>
-                      </div>
-                      <div>
-                        <h4 className="text-lg font-semibold">Google Places API</h4>
-                        <p className="text-sm text-gray-500">Real-World Venue Data</p>
-                      </div>
-                    </div>
-                    <p className="text-gray-600 mb-4">Live venue information with high-quality photos and current details for authentic travel planning.</p>
-                    <ul className="text-sm text-gray-500 space-y-2">
-                      <li className="flex items-start">
-                        <span className="text-green-500 mr-2">•</span>
-                        High-quality venue photos and images
-                      </li>
-                      <li className="flex items-start">
-                        <span className="text-green-500 mr-2">•</span>
-                        Live ratings, reviews, and opening hours
-                      </li>
-                      <li className="flex items-start">
-                        <span className="text-green-500 mr-2">•</span>
-                        Accurate addresses and contact information
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-
-              {/* What Makes Us Different */}
-              <div className="text-center">
-                <h3 className="text-2xl font-bold text-gray-900 mb-6">What Makes TailorTrip Different</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                  <div className="bg-white p-6 rounded-xl border border-gray-100">
-                    <h4 className="font-semibold text-lg mb-3">Cultural Intelligence vs. Popularity</h4>
-                    <p className="text-gray-600">Instead of showing you what's trending, we find places that match your personal aesthetic DNA through advanced cultural analysis.</p>
-                  </div>
-                  <div className="bg-white p-6 rounded-xl border border-gray-100">
-                    <h4 className="font-semibold text-lg mb-3">Global Coverage with Local Insights</h4>
-                    <p className="text-gray-600">Works for 200+ cities worldwide with intelligent location recognition and spelling tolerance for international destinations.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
         </>
       )}
 
