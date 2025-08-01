@@ -51,12 +51,7 @@ export default function Home() {
               >
                 How it works
               </button>
-              <button 
-                className="text-gray-600 hover:text-primary transition-colors cursor-pointer"
-                onClick={() => document.getElementById('examples')?.scrollIntoView({ behavior: 'smooth' })}
-              >
-                Examples
-              </button>
+              
               <a href="/about" className="text-gray-600 hover:text-primary transition-colors cursor-pointer">
                 About
               </a>
